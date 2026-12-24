@@ -899,3 +899,171 @@ html, body {
   0%, 100% { transform: scale(1) rotate(0deg); }
   50%      { transform: scale(1.22) rotate(12deg); }
 }
+
+
+/* ================= STABILISASI RESPONSIF TABLET & HP (v26) ================= */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+}
+
+.topbar {
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.topbar-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.world-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Zona Tablet Portrait & Layar Tanggung (700px - 960px) */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    padding: 26px 22px;
+    gap: 18px;
+  }
+  .hero-art {
+    order: -1;
+    min-height: 250px;
+    margin: 0 auto 4px;
+  }
+  .hero-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-cta-row,
+  .hero-stats,
+  .guest-highlights {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .topbar {
+    padding: 10px 14px;
+  }
+  .pill-btn {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .worlds-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hero {
+    padding: 20px 14px;
+  }
+  .hero-art {
+    min-height: 215px;
+  }
+  .mascot-ring {
+    width: 155px;
+    height: 155px;
+  }
+}
+
+
+/* ================= FIX JUDUL BERANDA UTAMA LINTAS TABLET (v27) ================= */
+.topbar-inner {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.brand {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: clamp(0.98rem, 1.8vw, 1.18rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-copy {
+  min-width: 0;
+  width: 100%;
+}
+
+.hero-copy h1 {
+  font-size: clamp(1.42rem, 2.7vw, 2.3rem);
+  line-height: 1.32;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin-bottom: 14px;
+}
+
+.hero-mainline {
+  display: block;
+}
+
+.hero-nowrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-subline {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.74em;
+  line-height: 1.35;
+  color: #334155;
+  text-wrap: balance;
+}
+
+.name-chip {
+  vertical-align: middle;
+  max-width: 100%;
+  line-height: 1.2;
+  padding: 2px 10px;
+}
+
+#childNameDisplay {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .hero-copy h1 {
+    font-size: clamp(1.38rem, 3.6vw, 2.05rem);
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-title {
+    white-space: normal;
+  }
+  .hero-copy h1 {
+    font-size: clamp(1.3rem, 5.2vw, 1.7rem);
+  }
+}
