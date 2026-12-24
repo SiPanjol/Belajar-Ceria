@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=23" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
   <link rel="stylesheet" href="style.css?v=21" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
@@ -157,9 +157,9 @@
 
     <!-- 2. HALAMAN MENU PILIH LEVEL -->
     <main id="menuView" class="view">
-      <section class="hero-card compact-hero">
+      <section class="hero-card compact-hero mod-hero-purple">
         <div class="hero-logo-wrap">
-          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <img src="../../assets/maskot_nusa.gif" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hero-mascot-fallback hidden" aria-hidden="true">🎨</span>
         </div>
         <div class="hero-text">
@@ -171,6 +171,20 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
           </div>
+        </div>
+      
+        <div class="hero-scene-wrap" aria-hidden="true">
+          <svg viewBox="0 0 110 84" fill="none">
+            <path d="M18 62 Q55 18 92 62" stroke="#fde047" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M26 62 Q55 28 84 62" stroke="#f472b6" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M34 62 Q55 38 76 62" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <g class="svg-swing">
+              <rect x="74" y="14" width="9" height="32" rx="4" transform="rotate(24 78 30)" fill="#ffffff"/>
+              <path d="M68 42 Q62 50 70 52 Q76 48 73 41 Z" fill="#facc15"/>
+            </g>
+            <circle class="svg-twinkle" cx="22" cy="24" r="4" fill="#ffffff"/>
+            <circle class="svg-twinkle" cx="92" cy="22" r="3" fill="#fde047"/>
+          </svg>
         </div>
       </section>
 
