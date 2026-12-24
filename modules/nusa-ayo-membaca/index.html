@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=23" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
   <link rel="stylesheet" href="style.css?v=21" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
@@ -156,9 +156,9 @@
 
     <!-- 2. HALAMAN MENU PILIH LEVEL -->
     <main id="menuView" class="view">
-      <section class="hero-card compact-hero">
+      <section class="hero-card compact-hero mod-hero-blue">
         <div class="hero-logo-wrap">
-          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <img src="../../assets/maskot_nusa.gif" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hero-mascot-fallback hidden" aria-hidden="true">🦊</span>
         </div>
         <div class="hero-text">
@@ -170,6 +170,25 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
           </div>
+        </div>
+      
+        <div class="hero-scene-wrap" aria-hidden="true">
+          <svg viewBox="0 0 110 84" fill="none">
+            <g class="svg-float-2">
+              <text x="16" y="28" fill="#fde047" font-family="Fredoka,sans-serif" font-size="18" font-weight="700">A</text>
+              <text x="50" y="20" fill="#ffffff" font-family="Fredoka,sans-serif" font-size="16" font-weight="700">B</text>
+              <text x="80" y="30" fill="#bfdbfe" font-family="Fredoka,sans-serif" font-size="17" font-weight="700">C</text>
+            </g>
+            <g class="svg-float">
+              <path d="M18 42 Q36 34 55 44 L55 72 Q36 62 18 70 Z" fill="#ffffff" fill-opacity="0.95"/>
+              <path d="M92 42 Q74 34 55 44 L55 72 Q74 62 92 70 Z" fill="#dbeafe"/>
+              <line x1="26" y1="50" x2="46" y2="53" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="26" y1="58" x2="46" y2="61" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="64" y1="53" x2="84" y2="50" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="64" y1="61" x2="84" y2="58" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <circle class="svg-twinkle" cx="95" cy="18" r="3.5" fill="#fde047"/>
+          </svg>
         </div>
       </section>
 
