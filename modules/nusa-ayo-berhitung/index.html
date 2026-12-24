@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=23" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
   <link rel="stylesheet" href="style.css?v=21" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
@@ -157,9 +157,9 @@
 
     <!-- 2. HALAMAN MENU PILIH LEVEL -->
     <main id="menuView" class="view">
-      <section class="hero-card compact-hero">
+      <section class="hero-card compact-hero mod-hero-orange">
         <div class="hero-logo-wrap">
-          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <img src="../../assets/maskot_nusa.gif" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hero-mascot-fallback hidden" aria-hidden="true">🦊</span>
         </div>
         <div class="hero-text">
@@ -171,6 +171,25 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 11 ⭐</span>
           </div>
+        </div>
+      
+        <div class="hero-scene-wrap" aria-hidden="true">
+          <svg viewBox="0 0 110 84" fill="none">
+            <g class="svg-float">
+              <circle cx="28" cy="36" r="16" fill="#fef08a"/>
+              <text x="22" y="42" fill="#b45309" font-family="Fredoka,sans-serif" font-size="18" font-weight="700">1</text>
+            </g>
+            <g class="svg-float-2">
+              <circle cx="56" cy="52" r="17" fill="#ffffff"/>
+              <text x="50" y="58" fill="#ea580c" font-family="Fredoka,sans-serif" font-size="19" font-weight="700">2</text>
+            </g>
+            <g class="svg-float">
+              <circle cx="84" cy="32" r="15" fill="#fed7aa"/>
+              <text x="78" y="38" fill="#9a3412" font-family="Fredoka,sans-serif" font-size="18" font-weight="700">3</text>
+            </g>
+            <text class="svg-twinkle" x="48" y="24" fill="#ffffff" font-family="Fredoka,sans-serif" font-size="18" font-weight="700">+</text>
+            <text class="svg-twinkle" x="82" y="68" fill="#fef08a" font-family="Fredoka,sans-serif" font-size="18" font-weight="700">=</text>
+          </svg>
         </div>
       </section>
 
