@@ -1,4 +1,4 @@
-/* ================= NUSA AYO MEWARNAI v11 — PENCAMPURAN PIGMEN CAT AIR ALAMI ================= */
+/* ================= NUSA AYO MEWARNAI v34 — MENU LEVEL & GALERI PREMIUM + WATERMARK NAMA ================= */
 
 const PALET_WARNA = [
   // Merah & Pink
@@ -126,6 +126,68 @@ document.addEventListener('pointerdown', (e) => {
 /* ================= SIMPAN STATUS HALAMAN & DRAF KANVAS (ANTI-RESET SAAT REFRESH) ================= */
 const ROUTE_KEY = 'nusa_warna_v10_route';
 const DRAFT_PREFIX = 'nusa_warna_v9_draft_';
+const DRAFT_META_KEY = 'nusa_warna_v11_draft_meta';
+let activeGalleryFilter = 'all'; // all | todo | draft | done
+let activeGalleryQuery = '';
+
+function readDraftMeta() {
+  try {
+    const obj = JSON.parse(localStorage.getItem(DRAFT_META_KEY) || '{}');
+    return (obj && typeof obj === 'object') ? obj : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function getDraftIdsSet() {
+  const set = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(DRAFT_PREFIX)) {
+        set.add(k.slice(DRAFT_PREFIX.length));
+      }
+    }
+  } catch (e) {}
+  return set;
+}
+
+function getLastDraftTemplate() {
+  const draftIds = getDraftIdsSet();
+  if (!draftIds.size || typeof TEMPLATES === 'undefined') return null;
+  const meta = readDraftMeta();
+  let bestTpl = null;
+  let bestTs = -1;
+  // Tampilkan hanya gambar ber-draf yang belum ditandai selesai
+  const pool = TEMPLATES.filter(t => draftIds.has(t.id) && !doneMap[t.id]);
+  if (!pool.length) return null;
+  pool.forEach(t => {
+    const ts = Number(meta[t.id]) || 0;
+    if (ts >= bestTs) {
+      bestTs = ts;
+      bestTpl = t;
+    }
+  });
+  return bestTpl || pool[0];
+}
+
+function markDraftMeta(tplId, exists) {
+  try {
+    const meta = readDraftMeta();
+    if (exists) meta[tplId] = Date.now();
+    else delete meta[tplId];
+    localStorage.setItem(DRAFT_META_KEY, JSON.stringify(meta));
+  } catch (e) {}
+}
+
+function escapeHtmlSafe(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function clearStartClasses() {
   document.documentElement.classList.remove('start-level', 'start-studio');
@@ -153,6 +215,7 @@ function simpanDrafKanvas(tplId) {
     const canvas = document.getElementById('paintCanvas');
     if (!canvas) return;
     localStorage.setItem(DRAFT_PREFIX + tplId, canvas.toDataURL('image/png'));
+    markDraftMeta(tplId, true);
   } catch (e) {}
 }
 
@@ -238,31 +301,94 @@ function updateStatsUI() {
   if (hf) hf.style.width = `${Math.min(100, Math.round((totalStars / Math.max(1, totalMaxStars)) * 100))}%`;
 }
 
+function renderResumeBanner() {
+  const grid = document.getElementById('levelCardsGrid');
+  if (!grid || !grid.parentNode) return;
+  let banner = document.getElementById('mwResumeBanner');
+  const lastTpl = getLastDraftTemplate();
+  if (!lastTpl) {
+    if (banner) banner.remove();
+    return;
+  }
+  const lv = LEVELS.find(l => l.id === lastTpl.level);
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'mwResumeBanner';
+    banner.className = 'mw-resume-card';
+    grid.parentNode.insertBefore(banner, grid);
+  }
+  const lvText = lv ? `${lv.badge} · ${escapeHtmlSafe(lv.judul)}` : 'Studio Mewarnai';
+  banner.innerHTML = `
+    <div class="mw-resume-thumb">
+      <img src="${escapeHtmlSafe(lastTpl.src)}" alt="${escapeHtmlSafe(lastTpl.judul)}" />
+    </div>
+    <div class="mw-resume-info">
+      <span class="mw-resume-pill">🎨 Lanjutkan Karyamu</span>
+      <div class="mw-resume-title">${escapeHtmlSafe(lastTpl.emoji)} ${escapeHtmlSafe(lastTpl.judul)}</div>
+      <div class="mw-resume-sub">${lvText} · Draf tersimpan otomatis</div>
+    </div>
+    <button type="button" class="mw-resume-btn">Lanjutkan →</button>
+  `;
+  banner.onclick = () => bukaStudio(lastTpl);
+}
+
 function renderLevelCards() {
   const grid = document.getElementById('levelCardsGrid');
+  if (!grid) return;
+  renderResumeBanner();
+  const draftIds = getDraftIdsSet();
   grid.innerHTML = '';
-  LEVELS.forEach(lv => {
+
+  LEVELS.forEach((lv, idx) => {
+    const num = lv.num || (idx + 1);
     const items = TEMPLATES.filter(t => t.level === lv.id);
     const done = items.filter(t => doneMap[t.id]).length;
+    const draftsInLv = items.filter(t => draftIds.has(t.id) && !doneMap[t.id]).length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+    const allDone = items.length > 0 && done === items.length;
+    const previewItems = items.slice(0, 3);
+
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = `lv-card ${lv.theme}`;
+    card.className = `lv-card ${lv.theme || ''} lv-num-${num}${allDone ? ' is-complete' : ''}`;
+    card.dataset.level = lv.id;
     card.innerHTML = `
+      <div class="lv-deco" aria-hidden="true"></div>
       <div class="lv-top">
-        <span class="lv-badge">${items.length} Gambar</span>
-        <span class="lv-count-pill">⭐ ${done * 3}</span>
+        <div class="lv-top-left">
+          <span class="lv-badge">${escapeHtmlSafe(lv.badge)}</span>
+          <span class="lv-count-chip">${items.length} Gambar</span>
+        </div>
+        <span class="lv-count-pill">${allDone ? '🏆 Lulus!' : `⭐ ${done * 3}`}</span>
       </div>
       <div class="lv-body">
-        <div class="lv-icon">${lv.emoji}</div>
+        <div class="lv-icon">${escapeHtmlSafe(lv.emoji)}</div>
         <div class="lv-text">
-          <div class="lv-title">${lv.badge}: ${lv.judul}</div>
-          <div class="lv-sub">${lv.sub}</div>
-          <div class="lv-tags">${lv.tags.map(tg => `<span class="lv-tag">${tg}</span>`).join('')}</div>
+          <div class="lv-title">${escapeHtmlSafe(lv.judul)}</div>
+          <div class="lv-sub">${escapeHtmlSafe(lv.sub)}</div>
+          <div class="lv-tags">
+            ${(lv.tags || []).filter(tg => !/^\d+\s*gambar$/i.test(String(tg).trim())).slice(0, 3).map(tg => `<span class="lv-tag">${escapeHtmlSafe(tg)}</span>`).join('')}
+          </div>
         </div>
       </div>
+      <div class="lv-preview-strip" aria-hidden="true">
+        ${previewItems.map((p, pIdx) => `
+          <span class="lv-mini-thumb mt-${pIdx}">
+            <img src="${escapeHtmlSafe(p.src)}" alt="" loading="lazy" />
+          </span>
+        `).join('')}
+        ${items.length > 3 ? `<span class="lv-mini-more">+${items.length - 3}</span>` : ''}
+        ${draftsInLv > 0 ? `<span class="lv-draft-hint">🎨 ${draftsInLv} draf</span>` : ''}
+      </div>
       <div class="lv-footer">
-        <span class="lv-prog-text">${done} / ${items.length} Selesai</span>
-        <span class="lv-cta">Mulai Main →</span>
+        <div class="lv-prog-wrap">
+          <div class="lv-prog-row">
+            <span class="lv-prog-text">${done} / ${items.length} Selesai</span>
+            <span class="lv-prog-pct">${pct}%</span>
+          </div>
+          <div class="lv-prog-track"><span style="width:${pct}%"></span></div>
+        </div>
+        <span class="lv-cta">${allDone ? 'Lihat →' : 'Mulai →'}</span>
       </div>
     `;
     card.onclick = () => bukaLevel(lv);
@@ -287,8 +413,179 @@ function bukaLevelById(id) {
   if (lv) bukaLevel(lv);
 }
 
+function ensureLevelControls(lv) {
+  const grid = document.getElementById('templateGrid');
+  if (!grid || !grid.parentNode) return;
+
+  // 1. Tab Lompat Cepat Level 1-8
+  let pills = document.getElementById('mwLevelPills');
+  if (!pills) {
+    pills = document.createElement('nav');
+    pills.id = 'mwLevelPills';
+    pills.className = 'mw-level-pills';
+    pills.setAttribute('aria-label', 'Pilih Level Cepat');
+    grid.parentNode.insertBefore(pills, grid);
+  }
+  pills.innerHTML = LEVELS.map((item, idx) => {
+    const num = item.num || (idx + 1);
+    const activeCls = item.id === lv.id ? ' is-active' : '';
+    return `<button type="button" class="mw-lv-pill pill-num-${num}${activeCls}" data-lv-jump="${escapeHtmlSafe(item.id)}">
+      <span>${escapeHtmlSafe(item.emoji)}</span>
+      <span>${escapeHtmlSafe(item.badge)}</span>
+    </button>`;
+  }).join('');
+  pills.querySelectorAll('[data-lv-jump]').forEach(btn => {
+    btn.onclick = () => {
+      const target = LEVELS.find(x => x.id === btn.dataset.lvJump);
+      if (target && target.id !== lv.id) {
+        activeGalleryFilter = 'all';
+        activeGalleryQuery = '';
+        bukaLevel(target);
+      }
+    };
+  });
+  const activePill = pills.querySelector('.is-active');
+  if (activePill && typeof activePill.scrollIntoView === 'function') {
+    activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  // 2. Bar Filter Status + Cari Gambar
+  let toolbar = document.getElementById('mwGalleryToolbar');
+  if (!toolbar) {
+    toolbar = document.createElement('div');
+    toolbar.id = 'mwGalleryToolbar';
+    toolbar.className = 'mw-toolbar';
+    toolbar.innerHTML = `
+      <div class="mw-filter-group" id="mwFilterGroup"></div>
+      <div class="mw-search-wrap">
+        <span class="mw-search-ico" aria-hidden="true">🔍</span>
+        <input id="mwSearchInput" class="mw-search-input" type="search" placeholder="Cari gambar..." autocomplete="off" />
+      </div>
+    `;
+    grid.parentNode.insertBefore(toolbar, grid);
+    const sInput = toolbar.querySelector('#mwSearchInput');
+    sInput.addEventListener('input', (e) => {
+      activeGalleryQuery = (e.target.value || '').trim().toLowerCase();
+      if (activeLevel) renderTemplateCards(activeLevel);
+    });
+  }
+  const sEl = document.getElementById('mwSearchInput');
+  if (sEl && sEl.value.trim().toLowerCase() !== activeGalleryQuery) {
+    sEl.value = activeGalleryQuery;
+  }
+}
+
+function renderTemplateCards(lv) {
+  const grid = document.getElementById('templateGrid');
+  if (!grid || !lv) return;
+  const draftIds = getDraftIdsSet();
+  const items = TEMPLATES.filter(t => t.level === lv.id);
+  const doneCount = items.filter(t => doneMap[t.id]).length;
+  const draftCount = items.filter(t => draftIds.has(t.id) && !doneMap[t.id]).length;
+  const todoCount = items.filter(t => !doneMap[t.id]).length;
+
+  const filterGroup = document.getElementById('mwFilterGroup');
+  if (filterGroup) {
+    const defs = [
+      { id: 'all', label: 'Semua', count: items.length },
+      { id: 'todo', label: 'Belum', count: todoCount },
+      { id: 'draft', label: 'Ada Draf', count: draftCount },
+      { id: 'done', label: 'Selesai', count: doneCount }
+    ];
+    filterGroup.innerHTML = defs.map(d => `
+      <button type="button" class="mw-filter-chip${activeGalleryFilter === d.id ? ' is-active' : ''}" data-filter="${d.id}">
+        ${d.label} <b>${d.count}</b>
+      </button>
+    `).join('');
+    filterGroup.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.onclick = () => {
+        activeGalleryFilter = btn.dataset.filter;
+        renderTemplateCards(lv);
+      };
+    });
+  }
+
+  const filtered = items.filter(t => {
+    const isDone = Boolean(doneMap[t.id]);
+    const hasDraft = draftIds.has(t.id);
+    if (activeGalleryFilter === 'todo' && isDone) return false;
+    if (activeGalleryFilter === 'draft' && !(hasDraft && !isDone)) return false;
+    if (activeGalleryFilter === 'done' && !isDone) return false;
+    if (activeGalleryQuery) {
+      const hay = `${t.judul} ${t.id}`.toLowerCase();
+      if (!hay.includes(activeGalleryQuery)) return false;
+    }
+    return true;
+  });
+
+  grid.innerHTML = '';
+  if (!filtered.length) {
+    const empty = document.createElement('div');
+    empty.className = 'mw-empty-state';
+    empty.innerHTML = `
+      <div class="mw-empty-ico">🎨</div>
+      <div class="mw-empty-title">Gambar tidak ditemukan</div>
+      <p class="mw-empty-sub">Coba ganti kata pencarian atau pilih tab "Semua".</p>
+      <button type="button" class="mw-reset-filter-btn">Tampilkan Semua</button>
+    `;
+    empty.querySelector('.mw-reset-filter-btn').onclick = () => {
+      activeGalleryFilter = 'all';
+      activeGalleryQuery = '';
+      const sEl = document.getElementById('mwSearchInput');
+      if (sEl) sEl.value = '';
+      renderTemplateCards(lv);
+    };
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(t => {
+    const origIdx = items.findIndex(x => x.id === t.id);
+    const isDone = Boolean(doneMap[t.id]);
+    const hasDraft = draftIds.has(t.id);
+    const stateCls = isDone ? ' is-done' : (hasDraft ? ' is-draft' : '');
+    const badgeHtml = isDone
+      ? `<span class="tpl-status-badge badge-done">⭐ Selesai</span>`
+      : (hasDraft
+        ? `<span class="tpl-status-badge badge-draft">🎨 Draf</span>`
+        : `<span class="tpl-status-badge badge-num">#${origIdx + 1}</span>`);
+    const ctaText = isDone ? 'Warnai Lagi →' : (hasDraft ? 'Lanjutkan →' : 'Warnai →');
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `tpl-card${stateCls}`;
+    card.style.setProperty('--tpl-accent', t.aksen || '#0ea5e9');
+    if (!isDone && !hasDraft) {
+      card.style.borderBottomColor = t.aksen || '#0ea5e9';
+    }
+    card.innerHTML = `
+      <div class="tpl-preview">
+        ${badgeHtml}
+        <img src="${escapeHtmlSafe(t.src)}" alt="${escapeHtmlSafe(t.judul)}" loading="lazy" />
+      </div>
+      <div class="tpl-info">
+        <div class="tpl-title">
+          <span class="tpl-emoji">${escapeHtmlSafe(t.emoji)}</span>
+          <span class="tpl-name">${escapeHtmlSafe(t.judul)}</span>
+        </div>
+        <div class="tpl-meta">
+          <span class="tpl-lv-pill">${escapeHtmlSafe(lv.badge)}</span>
+          <span class="tpl-cta-text">${ctaText}</span>
+        </div>
+      </div>
+    `;
+    card.onclick = () => bukaStudio(t);
+    grid.appendChild(card);
+  });
+}
+
 function bukaLevel(lv) {
   clearStartClasses();
+  const isNewLevel = !activeLevel || activeLevel.id !== lv.id;
+  if (isNewLevel) {
+    activeGalleryFilter = 'all';
+    activeGalleryQuery = '';
+  }
   activeLevel = lv;
   simpanRoute('level', lv.id);
   document.getElementById('homeView').style.display = 'none';
@@ -306,25 +603,12 @@ function bukaLevel(lv) {
   document.getElementById('lbFill').style.width = `${pct}%`;
   document.getElementById('lbCount').innerText = `${done} / ${items.length} ⭐`;
 
-  const grid = document.getElementById('templateGrid');
-  grid.innerHTML = '';
-  items.forEach(t => {
-    const isDone = Boolean(doneMap[t.id]);
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'tpl-card';
-    card.style.borderBottomColor = t.aksen;
-    card.innerHTML = `
-      <div class="tpl-preview"><img src="${t.src}" alt="${t.judul}" loading="lazy"></div>
-      <div class="tpl-title">${t.emoji} ${t.judul}</div>
-      <div class="tpl-meta">
-        <span>${lv.badge}</span>
-        ${isDone ? '<span class="tpl-done-pill">⭐ Selesai</span>' : '<span>Warnai →</span>'}
-      </div>
-    `;
-    card.onclick = () => bukaStudio(t);
-    grid.appendChild(card);
-  });
+  const lvView = document.getElementById('levelView');
+  if (lvView) lvView.dataset.activeLevelNum = String(lv.num || (LEVELS.findIndex(x => x.id === lv.id) + 1));
+
+  ensureLevelControls(lv);
+  renderTemplateCards(lv);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   putarMusikJikaBoleh();
 }
 
@@ -818,6 +1102,7 @@ function bersihkanKanvas() {
   canvas.getContext('2d').clearRect(0, 0, CANVAS_W, CANVAS_H);
   if (activeTemplate) {
     try { localStorage.removeItem(DRAFT_PREFIX + activeTemplate.id); } catch (e) {}
+    markDraftMeta(activeTemplate.id, false);
   }
   tampilkanToast('Gambar sudah bersih lagi!');
 }
@@ -898,7 +1183,7 @@ function selesaiDanSimpan() {
     localStorage.setItem('nusa_warna_v4_done', JSON.stringify(doneMap));
     localStorage.setItem('nusa_warna_v4_stars', String(totalStars));
     if (window.syncNusaStar) {
-      window.syncNusaStar('mewarnai', totalStars);
+      window.syncNusaStar('mewarnai', totalStars, `Menyelesaikan "${activeTemplate.judul}"`);
     }
     updateStatsUI();
   }
