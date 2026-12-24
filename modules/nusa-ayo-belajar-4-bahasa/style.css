@@ -9,19 +9,16 @@
 }
 
 * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y; }
-
 html, body {
   margin: 0; padding: 0; width: 100%; max-width: 100%; min-height: 100dvh;
   overflow-x: clip; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: auto;
   font-family: var(--font-body); color: var(--text); background: var(--bg-grad);
 }
-
 button, a, input, select, .nusa-mod-card, .nusa-level-card, .nusa-trophy-strip, .pilihan-btn, .huruf-btn {
   touch-action: manipulation;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
-
 .tablet-shell, .tablet-screen { width: 100%; min-height: 100dvh; display: flex; flex-direction: column; }
 
 .sync-toast {
@@ -30,97 +27,48 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
   font-size: 0.84rem; font-weight: 800; z-index: 200; display: none;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25); white-space: nowrap;
 }
-
 .kid-world {
   flex: 1; min-height: 100dvh; display: flex; flex-direction: column;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 34%),
-    radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 32%),
-    #f4f9ff;
+  background: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 34%), radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 32%), #f4f9ff;
 }
-
 .nusa-topbar {
   position: sticky; top: 0; z-index: 40; width: 100%; padding: 10px 18px;
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
   border-bottom: 1.5px solid var(--line); box-shadow: 0 4px 14px rgba(30, 64, 110, 0.05);
 }
-
 .nusa-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .nusa-logo-badge { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .nusa-img-icon { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
 .nusa-brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: #0f172a; line-height: 1.1; }
 .nusa-brand-sub { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
-
 .nusa-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .tb-pill {
   border: 1.5px solid #e2e8f0; background: #ffffff; color: #334155; padding: 7px 14px; border-radius: 999px;
   font-family: var(--font-body); font-size: 0.82rem; font-weight: 800; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
-.tb-pill:active { transform: translateY(1px); }
 .tb-suara { border-color: #a7f3d0; color: #059669; background: #ecfdf5; }
 .tb-star { border-color: #fde68a; color: #b45309; background: #fffbeb; cursor: default; }
 .tb-amber { border-color: #fde68a; color: #b45309; background: #fef3c7; }
 .tb-musik { border-color: #c7d2fe; color: #4f46e5; background: #eef2ff; }
 .tb-musik.is-playing { background: #4f46e5; color: #ffffff; border-color: #4338ca; }
 .tb-beranda { border-color: #bae6fd; color: #0369a1; background: #f0f9ff; }
-
 .kid-scroll-area { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 20px 18px 40px; }
-
-.nusa-hero-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 62%, #ecfdf5 100%);
-  border-radius: 26px; padding: 24px 26px; border: 1.5px solid #dceaf7;
-  box-shadow: 0 12px 28px rgba(30, 64, 110, 0.08);
-  display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-bottom: 22px;
-}
-.hero-left { flex: 1; min-width: 0; }
-.hero-status-pill { display: inline-flex; align-items: center; gap: 7px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px; }
-.hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
-.hero-greeting { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: #0f172a; margin: 0 0 4px; line-height: 1.2; }
-.hero-name-pill { background: #d1fae5; color: #059669; padding: 1px 12px; border-radius: 12px; display: inline-block; }
-.hero-question { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
-.hero-desc { margin: 0 0 16px; font-size: 0.9rem; font-weight: 700; color: var(--muted); line-height: 1.45; max-width: 520px; }
-
-.hero-stats-row { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-.hero-stat-card { background: #ffffff; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; min-width: 148px; box-shadow: 0 4px 10px rgba(30, 64, 110, 0.04); }
-.hero-stat-icon { font-size: 1.45rem; }
-.hero-stat-val { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #0f172a; line-height: 1.1; }
-.hero-stat-lbl { font-size: 0.74rem; font-weight: 800; color: var(--muted); }
-
-.hero-progress-wrap { background: #ffffff; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; max-width: 440px; }
-.hero-progress-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: #334155; margin-bottom: 6px; }
-.hero-progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-.hero-progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9); border-radius: 999px; transition: width 0.35s ease; }
-
-.hero-right { flex-shrink: 0; }
-.hero-mascot-ring { position: relative; width: 184px; height: 184px; border-radius: 50%; background: radial-gradient(circle, #fef3c7 0%, #e0f2fe 70%, transparent 72%); display: flex; align-items: center; justify-content: center; }
-.hero-mascot-circle { width: 120px; height: 120px; border-radius: 50%; background: #ffffff; border: 4px solid #ffffff; box-shadow: 0 12px 26px rgba(14, 165, 233, 0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.nusa-img-hero { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-
-.float-chip { position: absolute; background: #ffffff; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 0.76rem; font-weight: 800; box-shadow: 0 5px 12px rgba(30, 64, 110, 0.1); }
-.chip-1 { top: 8px; left: -6px; color: #0284c7; }
-.chip-2 { top: 18px; right: -10px; color: #059669; }
-.chip-3 { bottom: 12px; left: 6px; color: #d97706; }
-.chip-4 { bottom: 12px; right: 2px; color: #7c3aed; }
 
 .nusa-modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .nusa-mod-card { background: #ffffff; border-radius: 24px; padding: 18px 20px; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
 .nusa-mod-card:hover { transform: translateY(-2px); }
-.nusa-mod-card:active { transform: translateY(2px); }
-
 .nusa-mod-card.theme-blue { border-color: #bfdbfe; box-shadow: 0 6px 0 #93c5fd, 0 12px 24px rgba(37, 99, 235, 0.08); }
 .nusa-mod-card.theme-green { border-color: #a7f3d0; box-shadow: 0 6px 0 #6ee7b7, 0 12px 24px rgba(16, 185, 129, 0.08); }
 .nusa-mod-card.theme-orange { border-color: #fde68a; box-shadow: 0 6px 0 #fcd34d, 0 12px 24px rgba(245, 158, 11, 0.09); }
 .nusa-mod-card.theme-purple { border-color: #ddd6fe; box-shadow: 0 6px 0 #c4b5fd, 0 12px 24px rgba(124, 58, 237, 0.08); }
-
 .mod-top-row { display: flex; justify-content: space-between; align-items: center; }
 .mod-badge-count { font-size: 0.76rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
 .theme-blue .mod-badge-count { background: #eff6ff; color: #1d4ed8; }
 .theme-green .mod-badge-count { background: #ecfdf5; color: #047857; }
 .theme-orange .mod-badge-count { background: #fffbeb; color: #b45309; }
 .theme-purple .mod-badge-count { background: #f5f3ff; color: #6d28d9; }
-
 .mod-star-pill { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
 .mod-body-row { display: flex; align-items: flex-start; gap: 14px; }
 .mod-icon-box { width: 62px; height: 62px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2.15rem; flex-shrink: 0; }
@@ -128,18 +76,15 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 .theme-green .mod-icon-box { background: #ecfdf5; border: 1.5px solid #a7f3d0; }
 .theme-orange .mod-icon-box { background: #fffbeb; border: 1.5px solid #fde68a; }
 .theme-purple .mod-icon-box { background: #f5f3ff; border: 1.5px solid #ddd6fe; }
-
 .mod-text { flex: 1; min-width: 0; text-align: left; }
 .mod-title { font-family: var(--font-display); font-size: 1.24rem; font-weight: 700; margin-bottom: 4px; }
 .theme-blue .mod-title { color: #1d4ed8; }
 .theme-green .mod-title { color: #059669; }
 .theme-orange .mod-title { color: #d97706; }
 .theme-purple .mod-title { color: #6d28d9; }
-
 .mod-desc { font-size: 0.85rem; font-weight: 700; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
 .mod-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .mod-tag { font-size: 0.72rem; font-weight: 800; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 3px 9px; border-radius: 999px; }
-
 .mod-footer-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; }
 .mod-prog-mini { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
 .mod-cta-btn { padding: 9px 18px; border-radius: 999px; color: #ffffff; font-size: 0.85rem; font-weight: 800; }
@@ -154,7 +99,6 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
   display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
   box-shadow: 0 5px 0 #fcd34d, 0 8px 18px rgba(245, 158, 11, 0.08);
 }
-.nusa-trophy-strip:hover { transform: translateY(-2px); }
 .nts-left { display: flex; align-items: center; gap: 12px; text-align: left; }
 .nts-icon { width: 46px; height: 46px; border-radius: 14px; background: #fef3c7; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
 .nts-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #b45309; }
@@ -172,8 +116,7 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 .nusa-level-banner.theme-green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22); }
 .nusa-level-banner.theme-orange { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 10px 24px rgba(234, 88, 12, 0.22); }
 .nusa-level-banner.theme-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 10px 24px rgba(109, 40, 217, 0.22); }
-
-.nlb-avatar { width: 66px; height: 66px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14); }
+.nlb-avatar { width: 66px; height: 66px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .nusa-img-banner { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
 .nlb-content { flex: 1; min-width: 0; text-align: left; }
 .nlb-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.2; margin-bottom: 3px; }
@@ -195,23 +138,16 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 .nlc-text { flex: 1; min-width: 0; }
 .nlc-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; margin-bottom: 2px; }
 .nlc-sub { font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.3; }
-
-.lc-amber   { border-bottom-color: #f59e0b; } .lc-amber .nlc-pill   { background: #fef3c7; color: #b45309; }
-.lc-orange  { border-bottom-color: #f97316; } .lc-orange .nlc-pill  { background: #ffedd5; color: #c2410c; }
-.lc-blue    { border-bottom-color: #3b82f6; } .lc-blue .nlc-pill    { background: #dbeafe; color: #1d4ed8; }
-.lc-green   { border-bottom-color: #10b981; } .lc-green .nlc-pill   { background: #d1fae5; color: #047857; }
-.lc-purple  { border-bottom-color: #8b5cf6; } .lc-purple .nlc-pill  { background: #ede9fe; color: #6d28d9; }
-.lc-pink    { border-bottom-color: #f43f5e; } .lc-pink .nlc-pill    { background: #ffe4e6; color: #be123c; }
-.lc-teal    { border-bottom-color: #14b8a6; } .lc-teal .nlc-pill    { background: #ccfbf1; color: #0f766e; }
-.lc-indigo  { border-bottom-color: #6366f1; } .lc-indigo .nlc-pill  { background: #e0e7ff; color: #4338ca; }
+.lc-amber { border-bottom-color: #f59e0b; } .lc-amber .nlc-pill { background: #fef3c7; color: #b45309; }
+.lc-orange { border-bottom-color: #f97316; } .lc-orange .nlc-pill { background: #ffedd5; color: #c2410c; }
+.lc-blue { border-bottom-color: #3b82f6; } .lc-blue .nlc-pill { background: #dbeafe; color: #1d4ed8; }
+.lc-green { border-bottom-color: #10b981; } .lc-green .nlc-pill { background: #d1fae5; color: #047857; }
+.lc-purple { border-bottom-color: #8b5cf6; } .lc-purple .nlc-pill { background: #ede9fe; color: #6d28d9; }
+.lc-pink { border-bottom-color: #f43f5e; } .lc-pink .nlc-pill { background: #ffe4e6; color: #be123c; }
+.lc-teal { border-bottom-color: #14b8a6; } .lc-teal .nlc-pill { background: #ccfbf1; color: #0f766e; }
+.lc-indigo { border-bottom-color: #6366f1; } .lc-indigo .nlc-pill { background: #e0e7ff; color: #4338ca; }
 .lc-magenta { border-bottom-color: #d946ef; } .lc-magenta .nlc-pill { background: #fae8ff; color: #a21caf; }
-.lc-sky     { border-bottom-color: #0ea5e9; } .lc-sky .nlc-pill     { background: #e0f2fe; color: #0369a1; }
-
-.nusa-banner { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; border: 2px solid #dbeafe; box-shadow: 0 6px 0 #bfdbfe, var(--shadow-card); margin-bottom: 18px; }
-.nusa-mascot { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.nusa-speech { flex: 1; text-align: left; }
-.nusa-speech-title { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: #0f172a; margin-bottom: 2px; }
-.nusa-speech-text { font-size: 0.86rem; font-weight: 700; color: #475569; line-height: 1.38; }
+.lc-sky { border-bottom-color: #0ea5e9; } .lc-sky .nlc-pill { background: #e0f2fe; color: #0369a1; }
 
 .trophy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
 .trophy-card { background: #fffbeb; border-radius: 20px; padding: 18px 12px; text-align: center; border: 2.5px solid #fde047; box-shadow: 0 5px 0 #eab308; }
@@ -221,314 +157,165 @@ button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; font-weight: 800; color: #475569; gap: 8px; }
 .progress-bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
 .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9); width: 10%; border-radius: 999px; transition: width 0.3s; }
-
 .audio-controls-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .btn-suara { background: #0ea5e9; color: #fff; border: none; border-radius: 999px; padding: 9px 16px; font-size: 0.86rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #0284c7; }
 .mic-status-pill { display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; border: 2px solid #cbd5e1; padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; color: #1e293b; cursor: pointer; box-shadow: 0 4px 0 #cbd5e1; }
 .mic-status-pill.listening { background: #fff1f2; border-color: #f43f5e; color: #be123c; box-shadow: 0 4px 0 #e11d48; }
-
 .heard-text { font-size: 0.82rem; color: #0284c7; font-weight: 800; min-height: 20px; margin-bottom: 6px; }
 .tipe-pill { display: inline-block; background: #f0f9ff; color: #0369a1; border: 1.5px solid #bae6fd; font-size: 0.78rem; font-weight: 800; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px; }
 .soal-gambar { font-size: 4.2rem; margin: 6px 0; }
 .soal-teks { font-size: 1.2rem; font-weight: 800; margin-bottom: 18px; line-height: 1.4; color: #0f172a; }
-
 .pilihan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .pilihan-btn { min-height: 58px; padding: 14px 16px; font-size: 1.12rem; font-weight: 800; border: 2.5px solid #bae6fd; background: #f8fbff; border-radius: 18px; cursor: pointer; color: #0f172a; box-shadow: 0 5px 0 #7dd3fc; }
 .pilihan-btn.sedang-dibaca { background: #fffbeb; border-color: #f59e0b; box-shadow: 0 5px 0 #d97706; }
 .pilihan-btn.benar { background: #10b981 !important; border-color: #059669 !important; color: #fff !important; box-shadow: 0 5px 0 #047857 !important; }
 .pilihan-btn.salah { background: #f43f5e !important; border-color: #e11d48 !important; color: #fff !important; box-shadow: 0 5px 0 #be123c !important; }
-
 .puzzle-slot-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; min-height: 54px; }
 .puzzle-slot { width: 46px; height: 50px; border: 3px dashed #8b5cf6; border-radius: 14px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; justify-content: center; background: #f5f3ff; color: #5b21b6; }
 .puzzle-huruf-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .huruf-btn { width: 52px; height: 54px; background: #fef3c7; border: 2.5px solid #fbbf24; border-radius: 16px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #d97706; color: #451a03; }
 .huruf-btn:disabled { opacity: 0.35; box-shadow: none; }
-
 .btn-reset-puzzle { background: #e2e8f0; color: #334155; border: none; padding: 9px 16px; border-radius: 12px; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
 .feedback-banner { margin-top: 14px; font-size: 1.08rem; font-weight: 800; min-height: 28px; }
 .btn-kembali { margin-top: 16px; padding: 11px 20px; background: #f43f5e; color: #fff; border: none; border-radius: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #be123c; }
-
 .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 100; padding: 16px; }
 .modal-card { background: #ffffff; border-radius: 28px; padding: 26px 22px; max-width: 390px; width: 100%; text-align: center; border: 3px solid #fde047; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24); }
 .modal-bintang { font-size: 3rem; margin: 10px 0; }
 .modal-btn { margin-top: 14px; padding: 12px 24px; background: #10b981; color: #fff; border: none; border-radius: 16px; font-size: 1.02rem; font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #059669; }
 
+@keyframes nusaFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+@keyframes nusaFloatDelay { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-9px) rotate(6deg); } }
+@keyframes nusaSpinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.nusa-mod-banner { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #ffffff; padding: 18px 22px; border-radius: 26px; border: 2px solid rgba(255, 255, 255, 0.42); margin-bottom: 18px; }
+.nusa-mod-banner .hero-logo-wrap { min-width: 78px; width: 78px; height: 78px; background: rgba(255, 255, 255, 0.24); border: 2px solid rgba(255, 255, 255, 0.55); border-radius: 22px; padding: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nusa-mod-banner .hero-logo-img { width: 66px; height: 66px; object-fit: contain; animation: nusaFloat 3.2s ease-in-out infinite; }
+.nusa-mod-banner .hero-text { flex: 1; min-width: 0; z-index: 2; }
+.hero-scene-wrap { width: 118px; height: 88px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 22px; z-index: 2; }
+.hero-scene-wrap svg { width: 106px; height: 80px; overflow: visible; }
+.svg-float { animation: nusaFloat 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-float-2 { animation: nusaFloatDelay 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-spin { animation: nusaSpinSlow 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+.mod-hero-indigo { background: linear-gradient(135deg, #818cf8 0%, #6366f1 55%, #4338ca 100%) !important; border-bottom: 6px solid #312e81 !important; box-shadow: 0 14px 28px rgba(79, 70, 229, 0.24) !important; }
+
 @media (max-width: 720px) {
-  .nusa-hero-card { flex-direction: column; text-align: left; padding: 18px 16px; gap: 14px; }
-  .hero-greeting { font-size: 1.48rem; }
-  .hero-question { font-size: 1.1rem; }
-  .hero-right { display: none; }
   .nusa-modules-grid { grid-template-columns: 1fr; gap: 14px; }
   .nusa-topbar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
   .nusa-brand-sub { display: none; }
   .nusa-topbar-actions { width: 100%; gap: 5px; }
   .tb-pill { padding: 5px 9px; font-size: 0.74rem; }
 }
-
 @media (max-width: 600px) {
   .nusa-level-banner { padding: 14px; gap: 12px; }
   .nlb-avatar { width: 54px; height: 54px; border-radius: 14px; }
   .nlb-title { font-size: 1.15rem; }
-  .nlb-sub { font-size: 0.78rem; margin-bottom: 8px; }
   .nusa-level-grid { grid-template-columns: 1fr; gap: 12px; }
   .nusa-trophy-strip { flex-direction: column; align-items: flex-start; }
   .nts-right { width: 100%; justify-content: space-between; }
 }
+/* ================= 4 BAHASA v26 — FILTER, RESUME BANNER, PROGRESS BAR & QUICK-JUMP ================= */
+#bh4ResumeBanner *, #bh4FilterBar *, #bh4LevelPills * { box-sizing: border-box; }
 
-/* === Tema Indigo (selaras kartu 4 Bahasa di Beranda Utama) === */
-html, body {
-  background: linear-gradient(180deg, #eef2ff 0%, #f8faff 55%, #f5f3ff 100%);
+.bh4-resume-card {
+  display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-bottom: 16px;
+  border-radius: 22px; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #e0e7ff 130%);
+  border: 2.5px solid #c7d2fe; box-shadow: 0 6px 0 #a5b4fc, 0 12px 24px rgba(79, 70, 229, 0.12);
+  cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.kid-world {
-  background:
-    radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.14), transparent 34%),
-    radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.14), transparent 32%),
-    #eef2ff;
+.bh4-resume-card:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #a5b4fc, 0 16px 28px rgba(79, 70, 229, 0.16); }
+.bh4-resume-thumb {
+  width: 58px; height: 58px; border-radius: 18px; background: #ffffff; border: 2px solid #c7d2fe;
+  box-shadow: 0 4px 0 #c7d2fe; display: grid; place-items: center; font-size: 1.8rem; flex-shrink: 0;
 }
-.nusa-topbar { border-bottom-color: #c7d2fe; }
-.nusa-brand-title { color: #3730a3; }
-.nusa-hero-card {
-  background: linear-gradient(135deg, #ffffff 0%, #eef2ff 62%, #e0e7ff 100%);
-  border-color: #c7d2fe;
-  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.1);
+.bh4-resume-info { flex: 1; min-width: 0; text-align: left; }
+.bh4-resume-pill {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; color: #3730a3;
+  background: #e0e7ff; padding: 2px 9px; border-radius: 999px; margin-bottom: 3px;
 }
-.hero-status-pill { background: #e0e7ff; color: #4338ca; border-color: #c7d2fe; }
-.hero-dot { background: #6366f1; }
-.hero-name-pill { background: #e0e7ff; color: #4338ca; }
-.hero-progress-fill, .progress-bar-fill { background: linear-gradient(90deg, #6366f1, #4338ca); }
-.hero-mascot-ring { background: radial-gradient(circle, #fef3c7 0%, #e0e7ff 70%, transparent 72%); }
-html, body, .kid-world {
-  background:
-    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.26), transparent 34%),
-    radial-gradient(circle at 88% 12%, rgba(74, 222, 128, 0.24), transparent 34%),
-    radial-gradient(circle at 80% 88%, rgba(251, 146, 60, 0.20), transparent 36%),
-    linear-gradient(180deg, #e8f8ff 0%, #f6fff7 52%, #fff8ed 100%) !important;
-  background-attachment: fixed;
+.bh4-resume-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bh4-resume-sub { font-size: 0.8rem; font-weight: 700; color: #64748b; }
+.bh4-resume-btn {
+  flex-shrink: 0; border-radius: 999px; background: linear-gradient(135deg, #6366f1, #4338ca);
+  color: #ffffff; font-family: var(--font-body); font-weight: 900; font-size: 0.86rem;
+  padding: 9px 16px; white-space: nowrap; box-shadow: 0 4px 0 #312e81;
 }
 
-/* ================= HEADER MODUL TEMATIK + ANIMASI SVG (v25) ================= */
-@keyframes nusaFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+.bh4-filter-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 0 0 16px; padding: 10px 12px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92); border: 2px solid #c7d2fe;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.06);
 }
-@keyframes nusaFloatDelay {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-9px) rotate(6deg); }
+.bh4-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bh4-filter-chip {
+  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+  color: #334155; font-family: var(--font-body); font-size: 0.8rem; font-weight: 800; cursor: pointer;
 }
-@keyframes nusaSwing {
-  0%, 100% { transform: rotate(-7deg); }
-  50% { transform: rotate(7deg); }
+.bh4-filter-chip b {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; font-size: 0.72rem; background: rgba(148, 163, 184, 0.22); color: #334155;
 }
-@keyframes nusaTwinkle {
-  0%, 100% { opacity: 0.45; transform: scale(0.88); }
-  50% { opacity: 1; transform: scale(1.14); }
+.bh4-filter-chip.is-active {
+  background: linear-gradient(135deg, #6366f1, #4338ca); color: #ffffff; border-color: #4338ca;
+  box-shadow: 0 3px 0 #312e81;
 }
-@keyframes nusaPulseGlow {
-  0%, 100% { opacity: 0.65; transform: scale(0.95); }
-  50% { opacity: 1; transform: scale(1.08); }
+.bh4-filter-chip.is-active b { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+.bh4-search-wrap { position: relative; flex: 1; min-width: 165px; max-width: 250px; }
+.bh4-search-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 0.88rem; pointer-events: none; }
+.bh4-search-input {
+  width: 100%; padding: 7px 12px 7px 32px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+  background: #f8fafc; font-family: var(--font-body); font-size: 0.84rem; font-weight: 700;
+  color: #0f172a; outline: none;
 }
-@keyframes nusaDrawDash {
-  0% { stroke-dashoffset: 64; }
-  100% { stroke-dashoffset: 0; }
+.bh4-search-input:focus { background: #ffffff; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+
+.nusa-mod-card .mod-prog-track {
+  width: 100%; height: 7px; border-radius: 999px; background: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: -4px;
 }
-@keyframes nusaSpinSlow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.nusa-mod-card .mod-prog-track span { display: block; height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+.theme-blue .mod-prog-track span { background: linear-gradient(90deg, #38bdf8, #2563eb); }
+.theme-green .mod-prog-track span { background: linear-gradient(90deg, #34d399, #059669); }
+.theme-orange .mod-prog-track span { background: linear-gradient(90deg, #fb923c, #d97706); }
+.theme-purple .mod-prog-track span { background: linear-gradient(90deg, #a855f7, #6d28d9); }
+
+.nusa-level-card.is-complete { border-color: #facc15; box-shadow: 0 6px 0 #eab308, 0 12px 22px rgba(234, 179, 8, 0.2); }
+.nlc-preview-strip {
+  display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 12px;
+  background: #f8fafc; border: 1.5px dashed #e2e8f0;
+}
+.nlc-mini-chip {
+  padding: 2px 8px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1;
+  font-size: 0.72rem; font-weight: 800; color: #334155; white-space: nowrap;
+}
+.nlc-last-tag { margin-left: auto; font-size: 0.68rem; font-weight: 800; color: #4338ca; background: #e0e7ff; padding: 2px 7px; border-radius: 999px; }
+.nlc-prog-track { width: 100%; height: 6px; border-radius: 999px; background: #f1f5f9; overflow: hidden; }
+.nlc-prog-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #0ea5e9); }
+
+.bh4-level-pills {
+  display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 2px 2px 10px;
+  margin-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+.bh4-lv-pill {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px; border: 2px solid #cbd5e1; background: #ffffff;
+  color: #334155; font-family: var(--font-body); font-weight: 800; font-size: 0.8rem;
+  white-space: nowrap; cursor: pointer; box-shadow: 0 3px 0 #e2e8f0;
+}
+.bh4-lv-pill.is-active { color: #ffffff; border-color: transparent; background: linear-gradient(135deg, #6366f1, #4338ca); box-shadow: 0 3px 0 #312e81; }
+
+.bh4-empty-state {
+  grid-column: 1 / -1; text-align: center; padding: 34px 18px; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92); border: 2px dashed #c7d2fe;
+}
+.bh4-reset-btn {
+  margin-top: 10px; border: none; border-radius: 999px; padding: 8px 16px;
+  background: #4f46e5; color: #ffffff; font-weight: 800; cursor: pointer;
 }
 
-.compact-hero,
-.nusa-mod-banner {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  color: #ffffff;
-  padding: 18px 22px;
-  border-radius: 26px;
-  border: 2px solid rgba(255, 255, 255, 0.42);
-  margin-bottom: 18px;
-}
-
-.compact-hero .hero-logo-wrap,
-.nusa-mod-banner .hero-logo-wrap {
-  min-width: 78px;
-  width: 78px;
-  height: 78px;
-  background: rgba(255, 255, 255, 0.24);
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  border-radius: 22px;
-  padding: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-}
-
-.compact-hero .hero-logo-img,
-.nusa-mod-banner .hero-logo-img {
-  width: 66px;
-  height: 66px;
-  object-fit: contain;
-  animation: nusaFloat 3.2s ease-in-out infinite;
-}
-
-.compact-hero .hero-text,
-.nusa-mod-banner .hero-text {
-  flex: 1;
-  min-width: 0;
-  z-index: 2;
-}
-
-.hero-scene-wrap {
-  width: 118px;
-  height: 88px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 22px;
-  backdrop-filter: blur(4px);
-  z-index: 2;
-}
-
-.hero-scene-wrap svg {
-  width: 106px;
-  height: 80px;
-  overflow: visible;
-}
-
-.svg-float { animation: nusaFloat 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.svg-float-2 { animation: nusaFloatDelay 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.svg-swing { animation: nusaSwing 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.svg-twinkle { animation: nusaTwinkle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.svg-pulse { animation: nusaPulseGlow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.svg-dash { stroke-dasharray: 8 6; animation: nusaDrawDash 2.2s linear infinite; }
-.svg-spin { animation: nusaSpinSlow 14s linear infinite; transform-box: fill-box; transform-origin: center; }
-
-/* Palet Warna Header Persis Mengikuti Kartu Hub Utama */
-.mod-hero-blue {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%) !important;
-  border-bottom: 6px solid #1e3a8a !important;
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.24) !important;
-}
-.mod-hero-green {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #15803d 100%) !important;
-  border-bottom: 6px solid #14532d !important;
-  box-shadow: 0 14px 28px rgba(22, 163, 74, 0.24) !important;
-}
-.mod-hero-orange {
-  background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #c2410c 100%) !important;
-  border-bottom: 6px solid #9a3412 !important;
-  box-shadow: 0 14px 28px rgba(234, 88, 12, 0.24) !important;
-}
-.mod-hero-purple {
-  background: linear-gradient(135deg, #c084fc 0%, #a855f7 55%, #7e22ce 100%) !important;
-  border-bottom: 6px solid #581c87 !important;
-  box-shadow: 0 14px 28px rgba(147, 51, 234, 0.24) !important;
-}
-.mod-hero-pink {
-  background: linear-gradient(135deg, #f472b6 0%, #ec4899 55%, #be185d 100%) !important;
-  border-bottom: 6px solid #831843 !important;
-  box-shadow: 0 14px 28px rgba(219, 39, 119, 0.24) !important;
-}
-.mod-hero-teal {
-  background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0f766e 100%) !important;
-  border-bottom: 6px solid #115e59 !important;
-  box-shadow: 0 14px 28px rgba(13, 148, 136, 0.24) !important;
-}
-.mod-hero-indigo {
-  background: linear-gradient(135deg, #818cf8 0%, #6366f1 55%, #4338ca 100%) !important;
-  border-bottom: 6px solid #312e81 !important;
-  box-shadow: 0 14px 28px rgba(79, 70, 229, 0.24) !important;
-}
-.mod-hero-cyan {
-  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 55%, #0e7490 100%) !important;
-  border-bottom: 6px solid #164e63 !important;
-  box-shadow: 0 14px 28px rgba(8, 145, 178, 0.24) !important;
-}
-
-@media (max-width: 560px) {
-  .hero-scene-wrap {
-    width: 86px;
-    height: 70px;
-    border-radius: 18px;
-  }
-  .hero-scene-wrap svg {
-    width: 78px;
-    height: 62px;
-  }
-  .compact-hero .hero-logo-wrap,
-  .nusa-mod-banner .hero-logo-wrap {
-    min-width: 62px;
-    width: 62px;
-    height: 62px;
-  }
-  .compact-hero .hero-logo-img,
-  .nusa-mod-banner .hero-logo-img {
-    width: 52px;
-    height: 52px;
-  }
-}
-
-
-/* ================= STABILISASI RESPONSIF TABLET & HP (v26) ================= */
-html, body {
-  max-width: 100%;
-  overflow-x: clip;
-  min-height: 100dvh;
-  -webkit-text-size-adjust: 100%;
-}
-
-.nusa-topbar {
-  flex-wrap: wrap;
-  gap: 8px 10px;
-}
-
-.nusa-topbar-actions {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.nusa-modules-grid,
-.level-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 16px;
-}
-
-.nusa-mod-card,
-.level-card {
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-@media (max-width: 820px) {
-  .nusa-topbar {
-    padding: 10px 14px;
-  }
-  .tb-pill {
-    padding: 7px 11px;
-    font-size: 0.8rem;
-  }
-  .nusa-mod-banner {
-    padding: 16px 18px;
-    gap: 12px;
-  }
-}
-
-@media (max-width: 540px) {
-  .nusa-modules-grid,
-  .level-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .nusa-mod-banner .hero-scene-wrap {
-    display: none;
-  }
+@media (max-width: 720px) {
+  .bh4-resume-card { flex-wrap: wrap; }
+  .bh4-resume-btn { width: 100%; text-align: center; }
+  .bh4-search-wrap { max-width: 100%; width: 100%; flex-basis: 100%; }
 }
