@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Awan & Matahari -->
+    <circle cx="195" cy="165" r="60"/>
+    <!-- Ekor Panjang -->
+    <path d="M400,590 Q220,625 140,710 Q275,715 445,670 Z"/>
+    <!-- Kaki -->
+    <rect x="445" y="650" width="82" height="160" rx="30"/>
+    <rect x="655" y="650" width="82" height="160" rx="30"/>
+    <!-- Badan -->
+    <ellipse cx="590" cy="585" rx="195" ry="125"/>
+    <!-- Leher Panjang & Kepala -->
+    <path d="M685,515 Q745,320 790,210 Q815,155 885,155 Q955,155 960,215 Q960,275 880,275 L840,275 Q800,395 775,555 Z"/>
+    <!-- Mata & Senyum -->
+    <circle cx="885" cy="205" r="14" fill="#0f172a"/>
+    <path d="M895,242 Q925,255 948,236" fill="none"/>
+    <!-- Bintik Punggung -->
+    <circle cx="515" cy="545" r="32"/>
+    <circle cx="605" cy="520" r="38"/>
+    <circle cx="675" cy="575" r="26"/>
+    
+  </g>
+</svg>

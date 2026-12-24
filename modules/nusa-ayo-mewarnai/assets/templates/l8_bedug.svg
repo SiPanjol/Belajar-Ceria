@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Penyangga Kayu -->
+    <polygon points="310,790 420,560 475,585 375,790"/>
+    <polygon points="842,790 732,560 677,585 777,790"/>
+    <rect x="330" y="750" width="492" height="45" rx="12"/>
+    <!-- Badan Tabung Bedug -->
+    <path d="M340,295 Q576,230 812,295 L812,595 Q576,660 340,595 Z"/>
+    <!-- Sisi Kulit Bedug -->
+    <ellipse cx="340" cy="445" rx="68" ry="150"/>
+    <ellipse cx="812" cy="445" rx="68" ry="150"/>
+    <!-- Garis Hias -->
+    <line x1="470" y1="268" x2="470" y2="622"/>
+    <line x1="682" y1="268" x2="682" y2="622"/>
+    <!-- Pemukul Bedug -->
+    <rect x="465" y="130" width="245" height="28" rx="14" transform="rotate(-12 587 144)"/>
+    <circle cx="458" cy="172" r="36"/>
+    
+  </g>
+</svg>

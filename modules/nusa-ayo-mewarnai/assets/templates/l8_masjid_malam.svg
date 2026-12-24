@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Bulan Sabit & Bintang -->
+    <path d="M250,110 A75,75 0 1,0 250,255 A56,56 0 1,1 250,110 Z"/>
+    <polygon points="910,120 926,162 970,165 935,192 946,234 910,210 874,234 885,192 850,165 894,162"/>
+    <!-- Menara Kiri & Kanan -->
+    <rect x="200" y="380" width="110" height="410"/>
+    <path d="M195,380 Q255,270 315,380 Z"/>
+    <rect x="842" y="380" width="110" height="410"/>
+    <path d="M837,380 Q897,270 957,380 Z"/>
+    <!-- Kubah Utama -->
+    <path d="M370,455 Q370,220 576,175 Q782,220 782,455 Z"/>
+    <line x1="576" y1="175" x2="576" y2="115"/>
+    <circle cx="576" cy="105" r="18"/>
+    <!-- Bangunan Masjid -->
+    <rect x="310" y="455" width="532" height="335"/>
+    <!-- Pintu Kubah -->
+    <path d="M496,790 L496,625 Q496,555 576,555 Q656,555 656,625 L656,790 Z"/>
+    <!-- Jendela -->
+    <rect x="365" y="565" width="75" height="115" rx="35"/>
+    <rect x="712" y="565" width="75" height="115" rx="35"/>
+    
+  </g>
+</svg>

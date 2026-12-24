@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Lingkaran Luar Donat -->
+    <circle cx="576" cy="432" r="295"/>
+    <!-- Lelehan Glaze Bergelombang -->
+    <path d="M315,390 Q350,480 410,440 Q470,510 535,455 Q600,520 665,455 Q730,505 790,435 Q835,470 865,390 A295,295 0 0,0 315,390 Z"/>
+    <!-- Lubang Tengah Donat -->
+    <circle cx="576" cy="432" r="105"/>
+    <!-- Meses / Taburan -->
+    <rect x="435" y="235" width="46" height="18" rx="9" transform="rotate(-25 458 244)"/>
+    <rect x="555" y="195" width="46" height="18" rx="9" transform="rotate(15 578 204)"/>
+    <rect x="685" y="245" width="46" height="18" rx="9" transform="rotate(35 708 254)"/>
+    <rect x="370" y="340" width="46" height="18" rx="9" transform="rotate(20 393 349)"/>
+    <rect x="740" y="340" width="46" height="18" rx="9" transform="rotate(-30 763 349)"/>
+    
+  </g>
+</svg>

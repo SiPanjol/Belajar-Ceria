@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Pinggiran Roti Pizza -->
+    <path d="M210,230 Q576,110 942,230 L900,320 Q576,220 252,320 Z"/>
+    <!-- Potongan Segitiga Pizza -->
+    <polygon points="252,320 900,320 576,800"/>
+    <!-- Topping Pepperoni -->
+    <circle cx="460" cy="420" r="54"/>
+    <circle cx="685" cy="435" r="54"/>
+    <circle cx="576" cy="580" r="56"/>
+    <!-- Topping Paprika / Jamur -->
+    <rect x="550" y="370" width="52" height="28" rx="14" transform="rotate(-18 576 384)"/>
+    <rect x="470" y="535" width="52" height="28" rx="14" transform="rotate(28 496 549)"/>
+    <rect x="645" y="545" width="52" height="28" rx="14" transform="rotate(-28 671 559)"/>
+    
+  </g>
+</svg>

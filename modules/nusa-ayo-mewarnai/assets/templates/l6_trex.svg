@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Ekor -->
+    <path d="M390,540 Q210,550 155,455 Q235,650 430,660 Z"/>
+    <!-- Badan T-Rex -->
+    <ellipse cx="560" cy="555" rx="175" ry="135"/>
+    <!-- Perut -->
+    <ellipse cx="625" cy="585" rx="95" ry="90"/>
+    <!-- Kaki -->
+    <rect x="465" y="655" width="85" height="150" rx="35"/>
+    <rect x="590" y="655" width="85" height="150" rx="35"/>
+    <!-- Tangan Kecil -->
+    <path d="M705,505 L780,490 Q805,505 785,530 L710,545 Z"/>
+    <!-- Kepala T-Rex Besar -->
+    <path d="M525,435 L535,235 Q540,140 675,140 L840,140 Q925,140 925,230 Q925,305 845,315 L720,320 L710,435 Z"/>
+    <!-- Mulut & Gigi -->
+    <path d="M745,275 L915,275" fill="none"/>
+    <polygon points="775,275 795,305 815,275"/>
+    <polygon points="835,275 855,305 875,275"/>
+    <!-- Mata -->
+    <circle cx="655" cy="215" r="28"/>
+    <circle cx="662" cy="215" r="12" fill="#0f172a"/>
+    <!-- Duri Punggung -->
+    <polygon points="535,220 490,245 535,270"/>
+    <polygon points="530,305 485,330 530,355"/>
+    <polygon points="485,435 440,425 460,470"/>
+    
+  </g>
+</svg>

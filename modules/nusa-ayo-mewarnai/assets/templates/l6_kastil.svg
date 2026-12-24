@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 864" width="1152" height="864">
+  <rect width="1152" height="864" fill="#ffffff"/>
+  <g fill="#ffffff" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Menara Kiri & Kanan -->
+    <rect x="200" y="340" width="150" height="460"/>
+    <polygon points="180,340 275,160 370,340"/>
+    <rect x="802" y="340" width="150" height="460"/>
+    <polygon points="782,340 877,160 972,340"/>
+    <!-- Menara Tengah -->
+    <rect x="496" y="220" width="160" height="240"/>
+    <polygon points="476,220 576,70 676,220"/>
+    <!-- Dinding Utama -->
+    <rect x="350" y="440" width="452" height="360"/>
+    <!-- Gerbang Melengkung -->
+    <path d="M486,800 L486,620 Q486,540 576,540 Q666,540 666,620 L666,800 Z"/>
+    <line x1="576" y1="540" x2="576" y2="800"/>
+    <!-- Jendela -->
+    <rect x="245" y="430" width="60" height="85" rx="30"/>
+    <rect x="847" y="430" width="60" height="85" rx="30"/>
+    <rect x="546" y="295" width="60" height="85" rx="30"/>
+    <!-- Bendera -->
+    <line x1="576" y1="70" x2="576" y2="25"/>
+    <polygon points="576,25 655,45 576,65"/>
+    
+  </g>
+</svg>
