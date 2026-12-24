@@ -187,7 +187,7 @@
                 <span class="mod-star-pill" id="homeStarIndo">⭐ 0</span>
               </div>
               <div class="mod-body-row">
-                <div class="mod-icon-box">🇮🇩</div>
+                <div class="mod-icon-box"><svg viewBox="0 0 36 24" width="42" height="28" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);border:1px solid rgba(0,0,0,0.08);display:block;"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg></div>
                 <div class="mod-text">
                   <div class="mod-title">Bahasa Indonesia</div>
                   <div class="mod-desc">Kenal gambar, huruf awal, suku kata, kosakata, hingga cerita pendek Level 10.</div>
@@ -211,7 +211,7 @@
                 <span class="mod-star-pill" id="homeStarInggris">⭐ 0</span>
               </div>
               <div class="mod-body-row">
-                <div class="mod-icon-box">🇬🇧</div>
+                <div class="mod-icon-box"><svg viewBox="0 0 60 36" width="42" height="28" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);display:block;"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg></div>
                 <div class="mod-text">
                   <div class="mod-title">Bahasa Inggris</div>
                   <div class="mod-desc">Warna, angka, hewan, sapaan, benda sehari-hari, hingga kalimat sederhana.</div>
@@ -300,7 +300,7 @@
         <div id="kidMapView" style="display:none;">
           <div class="view-nav-bar" style="margin-bottom:12px;">
             <button class="btn-back-home" onclick="bukaBerandaAnak()">← Pilih Bahasa</button>
-            <div class="view-lang-title" id="mapLangTitle">🇮🇩 Bahasa Indonesia</div>
+            <div class="view-lang-title" id="mapLangTitle"><svg viewBox="0 0 36 24" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>Bahasa Indonesia</div>
           </div>
 
           <section class="nusa-level-banner theme-blue" id="levelBanner">
@@ -940,13 +940,13 @@
     document.getElementById('portalJawa').classList.toggle('active', kat === 'jawa');
     const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kat === 'arab');
     const titleMap = {
-      indo: '🇮🇩 Bahasa Indonesia',
-      inggris: '🇬🇧 Bahasa Inggris',
+      indo: '<svg viewBox="0 0 36 24" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>Bahasa Indonesia',
+      inggris: '<svg viewBox="0 0 60 36" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>Bahasa Inggris',
       jawa: '🏛️ Bahasa Jawa',
       arab: '🌙 Bahasa Arab'
     };
     const tEl = document.getElementById('mapLangTitle');
-    if (tEl) tEl.innerText = titleMap[kat] || 'Daftar Level';
+    if (tEl) tEl.innerHTML = titleMap[kat] || 'Daftar Level';
     simpanStateAktivitas({ kategoriAktif: kat });
     bukaTabAnak('map');
   }
@@ -973,13 +973,13 @@
       updateRingkasanPortalAnak();
     } else if (tab === 'map') {
       const titleMap = {
-        indo: '🇮🇩 Bahasa Indonesia',
-        inggris: '🇬🇧 Bahasa Inggris',
+        indo: '<svg viewBox="0 0 36 24" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>Bahasa Indonesia',
+        inggris: '<svg viewBox="0 0 60 36" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>Bahasa Inggris',
         jawa: '🏛️ Bahasa Jawa',
         arab: '🌙 Bahasa Arab'
       };
       const tEl = document.getElementById('mapLangTitle');
-      if (tEl) tEl.innerText = titleMap[kategoriAktif] || 'Daftar Level';
+      if (tEl) tEl.innerHTML = titleMap[kategoriAktif] || 'Daftar Level';
       renderPetaModul();
     } else if (tab === 'trophy') {
       renderKoleksiPiala();
@@ -1001,13 +1001,13 @@
     document.getElementById('portalJawa').classList.toggle('active', kat === 'jawa');
     const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kat === 'arab');
     const titleMap = {
-      indo: '🇮🇩 Bahasa Indonesia',
-      inggris: '🇬🇧 Bahasa Inggris',
+      indo: '<svg viewBox="0 0 36 24" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>Bahasa Indonesia',
+      inggris: '<svg viewBox="0 0 60 36" width="22" height="15" style="vertical-align:-2px;margin-right:6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.18);"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>Bahasa Inggris',
       jawa: '🏛️ Bahasa Jawa',
       arab: '🌙 Bahasa Arab'
     };
     const tEl = document.getElementById('mapLangTitle');
-    if (tEl) tEl.innerText = titleMap[kat] || 'Daftar Level';
+    if (tEl) tEl.innerHTML = titleMap[kat] || 'Daftar Level';
     simpanStateAktivitas({ kategoriAktif: kat });
     renderPetaModul();
   }
@@ -1204,8 +1204,8 @@
   function renderKoleksiPiala() {
     const grid = document.getElementById('kidTrophyGrid');
     const daftar = [
-      { judul: "Juara B. Indonesia", ikon: "🇮🇩", data: BANK_INDO },
-      { judul: "Juara B. Inggris", ikon: "🇬🇧", data: BANK_INGGRIS },
+      { judul: "Juara B. Indonesia", ikon: '<svg viewBox="0 0 36 24" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);border:1px solid rgba(0,0,0,0.08);display:inline-block;vertical-align:middle;"><rect width="36" height="12" fill="#ef4444"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>', data: BANK_INDO },
+      { judul: "Juara B. Inggris", ikon: '<svg viewBox="0 0 60 36" width="46" height="31" style="border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.16);display:inline-block;vertical-align:middle;"><rect width="60" height="36" fill="#1d4ed8"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#dc2626" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#dc2626" stroke-width="6"/></svg>', data: BANK_INGGRIS },
       { judul: "Juara B. Jawa", ikon: "🏛️", data: BANK_JAWA },
       { judul: "Juara B. Arab", ikon: "🌙", data: BANK_ARAB }
     ];
