@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=26" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=21" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('logika', '../../index.html');</script>
@@ -135,8 +135,11 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 11 ⭐</span>
           </div>
+          <div class="lg-hero-meta-row">
+            <span id="lgHeroLevelsDone" class="lg-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
+          </div>
         </div>
-      
+
         <div class="hero-scene-wrap" aria-hidden="true">
           <svg viewBox="0 0 110 84" fill="none">
             <g class="svg-float">
@@ -156,56 +159,14 @@
         </div>
       </section>
 
-      <div class="menu-grid">
-        <button class="menu-card az-card" type="button" data-level="dasar">
-          <div class="menu-top"><span class="badge">Dasar</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🃏</div><div><h3>Pasangan Mini</h3><p>Ingat &amp; buka 3 pasang kartu</p></div></div>
-        </button>
-        <button class="menu-card l1-card" type="button" data-level="level1">
-          <div class="menu-top"><span class="badge">Level 1</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🔍</div><div><h3>Cari yang Berbeda</h3><p>Temukan 1 gambar yang beda</p></div></div>
-        </button>
-        <button class="menu-card l2-card" type="button" data-level="level2">
-          <div class="menu-top"><span class="badge">Level 2</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">👤</div><div><h3>Cocokkan Bayangan</h3><p>Tebak bentuk dari siluet hitam</p></div></div>
-        </button>
-        <button class="menu-card l3-card" type="button" data-level="level3">
-          <div class="menu-top"><span class="badge">Level 3</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🔁</div><div><h3>Lanjutkan Pola</h3><p>Lengkapi urutan ABAB &amp; ABC</p></div></div>
-        </button>
-        <button class="menu-card l4-card" type="button" data-level="level4">
-          <div class="menu-top"><span class="badge">Level 4</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">📏</div><div><h3>Ukuran &amp; Berat</h3><p>Besar, kecil, tinggi &amp; panjang</p></div></div>
-        </button>
-        <button class="menu-card l5-card" type="button" data-level="level5">
-          <div class="menu-top"><span class="badge">Level 5</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🧺</div><div><h3>Kelompok Benda</h3><p>Buah, hewan, kendaraan &amp; alam</p></div></div>
-        </button>
-        <button class="menu-card l6-card" type="button" data-level="level6">
-          <div class="menu-top"><span class="badge">Level 6</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🔗</div><div><h3>Pasangan Benda</h3><p>Hubungkan benda &amp; fungsinya</p></div></div>
-        </button>
-        <button class="menu-card l7-card" type="button" data-level="level7">
-          <div class="menu-top"><span class="badge">Level 7</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🧭</div><div><h3>Posisi &amp; Arah</h3><p>Atas, bawah, kiri, kanan &amp; dalam</p></div></div>
-        </button>
-        <button class="menu-card l8-card" type="button" data-level="level8">
-          <div class="menu-top"><span class="badge">Level 8</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🧠</div><div><h3>Ingat Gambar (4x2)</h3><p>Buka 4 pasang kartu memori</p></div></div>
-        </button>
-        <button class="menu-card l9-card" type="button" data-level="level9">
-          <div class="menu-top"><span class="badge">Level 9</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">💡</div><div><h3>Sebab &amp; Akibat</h3><p>Apa yang terjadi selanjutnya?</p></div></div>
-        </button>
-        <button class="menu-card l10-card" type="button" data-level="level10">
-          <div class="menu-top"><span class="badge">Level 10</span><span class="menu-arrow">➜</span></div>
-          <div class="menu-body"><div class="menu-icon-wrap">🏆</div><div><h3>Tantangan Akhir</h3><p>Campuran semua teka-teki logika</p></div></div>
-        </button>
-      </div>
+      <div id="lgResumeBanner" class="hidden"></div>
+      <div id="lgFilterBar" class="lg-filter-bar"></div>
+      <div id="lgMenuGrid" class="menu-grid lg-menu-grid"></div>
     </main>
 
     <!-- 3. HALAMAN MAIN -->
     <main id="levelView" class="view hidden">
+      <nav id="lgLevelPills" class="lg-level-pills" aria-label="Pilih Level Cepat"></nav>
       <section class="stage-card">
         <div class="stage-progress-track">
           <div id="stageProgressFill" class="stage-progress-fill" style="width:0%;"></div>
@@ -223,6 +184,7 @@
 
         <div class="prompt-banner">
           <strong id="questionText">Memuat...</strong>
+          <span id="questionDonePill" class="item-done-pill hidden">✓ Pernah Benar</span>
         </div>
 
         <div id="stageArea" class="stage-area"></div>
@@ -254,6 +216,6 @@
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
   <script src="../../shared/nusa_tts.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
