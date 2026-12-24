@@ -53,6 +53,54 @@
     return String(val || "").trim().toLowerCase().replace(/\s+/g, "");
   }
 
+  function normalizeDateStr(val) {
+    const s = String(val || "").trim().slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+  }
+
+  function todayDateStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function isExpiredDate(dateStr) {
+    const exp = normalizeDateStr(dateStr);
+    if (!exp) return false;
+    return todayDateStr() > exp;
+  }
+
+  function formatTanggalIndo(dateStr) {
+    const exp = normalizeDateStr(dateStr);
+    if (!exp) return "";
+    const parts = exp.split("-").map(Number);
+    const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+    return dt.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+  }
+
+  function formatAktifBadge(dateStr) {
+    const exp = normalizeDateStr(dateStr);
+    if (!exp) {
+      return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857;font-size:0.72rem;font-weight:800;">♾️ Aktif Selamanya</span>`;
+    }
+    const today = todayDateStr();
+    const tglLabel = formatTanggalIndo(exp);
+    if (today > exp) {
+      return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:0.72rem;font-weight:800;">⛔ Kedaluwarsa (${tglLabel})</span>`;
+    }
+    const p1 = today.split("-").map(Number);
+    const p2 = exp.split("-").map(Number);
+    const diffDays = Math.round((new Date(p2[0], p2[1] - 1, p2[2]) - new Date(p1[0], p1[1] - 1, p1[2])) / 86400000);
+    if (diffDays <= 7) {
+      const sisa = diffDays === 0 ? "hari ini" : `sisa ${diffDays} hr`;
+      return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#b45309;font-size:0.72rem;font-weight:800;">⏳ s.d. ${tglLabel} (${sisa})</span>`;
+    }
+    return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:0.72rem;font-weight:800;">✅ Aktif s.d. ${tglLabel}</span>`;
+  }
+
+
   function getPass(obj) {
     return String((obj && (obj.password || obj.pin)) || "");
   }
@@ -115,6 +163,7 @@
         password: getPass(s),
         guruId: s.guruId || firstGuruId,
         aksesModul: s.aksesModul !== undefined ? normalizeAkses(s.aksesModul, "siswa") : [],
+        aktifSampai: normalizeDateStr(s.aktifSampai),
         stars: { ...emptyStars(), ...(s.stars || {}) }
       }));
       return { ...DEFAULT_LOCAL_DB, ...parsed, admins, teachers, students };
@@ -331,11 +380,13 @@
     const kelasGroup = document.getElementById("editKelasGroup");
     const guruGroup = document.getElementById("editGuruGroup");
     const aksesGroup = document.getElementById("editAksesGroup");
+    const aktifGroup = document.getElementById("editAktifSampaiGroup");
 
     emailGroup.classList.toggle("hidden", role !== "admin");
     kelasGroup.classList.toggle("hidden", role !== "guru");
     guruGroup.classList.toggle("hidden", role !== "siswa" || loadSession()?.role !== "admin");
     aksesGroup?.classList.toggle("hidden", role !== "siswa");
+    aktifGroup?.classList.toggle("hidden", role !== "siswa");
     avatarGroup.classList.toggle("hidden", role === "admin");
 
     if (role === "admin") {
@@ -360,6 +411,8 @@
       const guruSel = document.getElementById("editUserGuru");
       guruSel.innerHTML = cachedTeachers.map((t) => `<option value="${t.id}">${t.nama}${t.kelas ? ` (${t.kelas})` : ""}</option>`).join("");
       guruSel.value = record.guruId || "";
+      const aktifInput = document.getElementById("editUserAktifSampai");
+      if (aktifInput) aktifInput.value = normalizeDateStr(record.aktifSampai);
       setCheckedModules("editAksesCheckboxes", record.aksesModul);
     }
 
@@ -431,6 +484,7 @@
         guruId: s.guruId,
         guruNama: guruMap[s.guruId]?.nama || "Belum ditentukan",
         aksesModul: normalizeAkses(s.aksesModul, "siswa"),
+        aktifSampai: normalizeDateStr(s.aktifSampai),
         stars: { ...emptyStars(), ...(s.stars || {}) },
         total: getTotalStars(s.stars)
       }));
@@ -557,6 +611,7 @@
             </div>
             <div class="rekap-meta">Password: <b>${r.password || "—"}</b> · ${starSummary}</div>
             <div class="rekap-meta">🔓 Izin Modul: <b>${formatAksesRingkas(r.aksesModul)}</b></div>
+            <div class="rekap-meta" style="margin-top:3px;">${formatAktifBadge(r.aktifSampai)}</div>
           </div>
         </div>
         <div class="rekap-actions">
@@ -610,6 +665,7 @@
         renderTeacherRekap();
       });
     });
+    renderActivityLogs();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -686,6 +742,7 @@
           }
           saveSession({
             ...res.user,
+            aktifSampai: normalizeDateStr(res.user.aktifSampai),
             aksesModul: normalizeAkses(res.user.aksesModul, "siswa"),
             stars: { ...emptyStars(), ...(res.stars || {}) }
           });
@@ -707,6 +764,11 @@
           studentErr.classList.remove("hidden");
           return;
         }
+        if (isExpiredDate(found.aktifSampai)) {
+          studentErr.textContent = `Masa aktif akun sudah berakhir (${formatTanggalIndo(found.aktifSampai)}). Hubungi guru/admin.`;
+          studentErr.classList.remove("hidden");
+          return;
+        }
         const guru = db.teachers.find((t) => t.id === found.guruId);
         saveSession({
           id: found.id,
@@ -716,6 +778,7 @@
           avatar: found.avatar,
           guruId: found.guruId,
           guruNama: guru ? guru.nama : "",
+          aktifSampai: normalizeDateStr(found.aktifSampai),
           aksesModul: normalizeAkses(found.aksesModul, "siswa"),
           stars: { ...emptyStars(), ...(found.stars || {}) }
         });
@@ -817,6 +880,8 @@
       renderTeacherRekap();
       showToast("Data diperbarui");
     });
+    document.getElementById("filterLogSiswa")?.addEventListener("change", drawActivityLogs);
+    document.getElementById("filterLogModul")?.addEventListener("change", drawActivityLogs);
 
     addAdminForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -894,6 +959,7 @@
         ? sess.id
         : (document.getElementById("newStudentGuru")?.value || cachedTeachers[0]?.id || "");
       const aksesModul = readCheckedModules("newAksesCheckboxes");
+      const aktifSampai = normalizeDateStr(document.getElementById("newStudentAktifSampai")?.value);
 
       if (!nama || !username || password.length < 4) {
         return showToast("Lengkapi nama lengkap, username, dan password (min 4 karakter)");
@@ -912,7 +978,8 @@
           password,
           avatar,
           guruId,
-          aksesModul
+          aksesModul,
+          aktifSampai
         });
         if (!res.ok) return showToast(res.error || "Gagal menambah siswa");
       } else {
@@ -928,6 +995,7 @@
           avatar,
           guruId,
           aksesModul,
+          aktifSampai,
           stars: emptyStars()
         });
         saveLocalDB(db);
@@ -953,6 +1021,7 @@
       const kelas = (document.getElementById("editUserKelas").value || "").trim();
       const guruId = document.getElementById("editUserGuru").value;
       const aksesModul = role === "siswa" ? readCheckedModules("editAksesCheckboxes") : ["ALL"];
+      const aktifSampai = role === "siswa" ? normalizeDateStr(document.getElementById("editUserAktifSampai")?.value) : "";
 
       if (!nama || !username || !/^[a-z0-9._-]{3,24}$/.test(username)) {
         return showToast("Nama wajib diisi & username 3–24 karakter tanpa spasi");
@@ -972,7 +1041,7 @@
         } else if (role === "guru") {
           payload = { ...payload, action: "update_teacher", teacherId: id, kelas, avatar };
         } else {
-          payload = { ...payload, action: "update_student", userId: id, avatar, guruId, aksesModul };
+          payload = { ...payload, action: "update_student", userId: id, avatar, guruId, aksesModul, aktifSampai };
         }
         try {
           const res = await apiCall(payload);
@@ -997,6 +1066,7 @@
           if (rec) {
             rec.nama = nama; rec.username = username; rec.avatar = avatar;
             rec.aksesModul = aksesModul;
+            rec.aktifSampai = aktifSampai;
             if (password) rec.password = password;
             if (sess.role === "admin" && guruId) rec.guruId = guruId;
           }
@@ -1135,9 +1205,19 @@
       });
     });
 
+    const bootSess = loadSession();
+    if (bootSess && bootSess.role === "siswa" && isExpiredDate(bootSess.aktifSampai)) {
+      saveSession(null);
+      showToast("Masa aktif akun sudah berakhir. Hubungi guru/admin 🔒");
+      openModal("loginOverlay");
+    }
+
     syncUI();
     const qs = new URLSearchParams(window.location.search);
-    if (!loadSession() && qs.get("needLogin") === "1") {
+    if (qs.get("expired") === "1") {
+      showToast("Masa aktif akun sudah berakhir. Hubungi guru/admin 🔒");
+      openModal("loginOverlay");
+    } else if (!loadSession() && qs.get("needLogin") === "1") {
       showToast("Silakan login dulu untuk membuka modul 🔒");
       openModal("loginOverlay");
     } else if (qs.get("noAccess")) {
@@ -1153,12 +1233,21 @@
           if (res && res.ok) {
             const latest = loadSession();
             if (latest && latest.id === active.id) {
+              const expServer = normalizeDateStr(res.aktifSampai);
+              if (isExpiredDate(expServer)) {
+                saveSession(null);
+                syncUI();
+                showToast("Masa aktif akun sudah berakhir. Hubungi guru/admin 🔒");
+                openModal("loginOverlay");
+                return;
+              }
               const cur = latest.stars || {};
               const nextStars = {};
               MODULE_IDS.forEach((m) => {
                 nextStars[m] = Math.max(Number(cur[m]) || 0, Number((res.stars || {})[m]) || 0);
               });
               latest.stars = nextStars;
+              latest.aktifSampai = expServer;
               if (Array.isArray(res.aksesModul)) {
                 latest.aksesModul = normalizeAkses(res.aksesModul, "siswa");
               }
@@ -1170,6 +1259,118 @@
         .catch(() => {});
     }
   });
+
+
+  const LOGS_KEY = "nusa_activity_logs_v1";
+  const LOG_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+  let cachedActivityLogs = [];
+
+  function loadAndPruneLocalLogs() {
+    try {
+      const cutoff = Date.now() - LOG_RETENTION_MS;
+      let logs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]");
+      if (!Array.isArray(logs)) logs = [];
+      const cleaned = logs.filter((l) => l && Number(l.ts) >= cutoff);
+      if (cleaned.length !== logs.length) {
+        localStorage.setItem(LOGS_KEY, JSON.stringify(cleaned));
+      }
+      return cleaned;
+    } catch {
+      return [];
+    }
+  }
+
+  function formatLogTime(ts) {
+    try {
+      return new Date(Number(ts)).toLocaleString("id-ID", {
+        day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+      });
+    } catch {
+      return "";
+    }
+  }
+
+  function drawActivityLogs() {
+    const listEl = document.getElementById("activityLogList");
+    if (!listEl) return;
+    const fSiswa = document.getElementById("filterLogSiswa")?.value || "";
+    const fModul = document.getElementById("filterLogModul")?.value || "";
+
+    const filtered = cachedActivityLogs.filter((l) => {
+      if (fSiswa && l.userId !== fSiswa) return false;
+      if (fModul && String(l.modul || "").toLowerCase() !== fModul) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<p class="rekap-empty">Belum ada aktivitas belajar dalam 7 hari terakhir.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.slice(0, 100).map((l) => {
+      const modInfo = ALL_MODULES.find((m) => m.id === String(l.modul || "").toLowerCase());
+      const modLabel = modInfo ? `${modInfo.icon} ${modInfo.label}` : (l.modul || "Modul");
+      return `
+        <div class="rekap-row">
+          <div class="rekap-user">
+            <span class="rekap-avatar">${l.avatar || "🧒"}</span>
+            <div>
+              <div class="rekap-name">${l.nama || "Siswa"} <span class="guru-badge">${modLabel}</span></div>
+              <div class="rekap-meta">${l.detail || "Belajar"} · 🕒 ${formatLogTime(l.ts)}</div>
+            </div>
+          </div>
+          <div class="rekap-actions">
+            <span class="rekap-total">⭐ ${Number(l.stars) || 0}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function renderActivityLogs() {
+    const listEl = document.getElementById("activityLogList");
+    const selSiswa = document.getElementById("filterLogSiswa");
+    const sess = loadSession();
+    if (!listEl || !isStaff(sess)) return;
+
+    if (selSiswa) {
+      const prev = selSiswa.value;
+      selSiswa.innerHTML = `<option value="">Semua Siswa</option>` + cachedRekap.map(
+        (r) => `<option value="${r.id}">${r.nama}</option>`
+      ).join("");
+      if (prev && cachedRekap.some((r) => r.id === prev)) selSiswa.value = prev;
+    }
+
+    const cutoff = Date.now() - LOG_RETENTION_MS;
+    let logs = [];
+
+    if (IS_ONLINE) {
+      try {
+        const res = await apiCall({
+          action: "list_logs",
+          actorId: sess.id,
+          actorPassword: sess.actorPassword || sess.actorPin || ""
+        });
+        if (res && res.ok && Array.isArray(res.logs)) {
+          logs = res.logs.filter((l) => l && Number(l.ts) >= cutoff);
+        } else {
+          logs = loadAndPruneLocalLogs();
+        }
+      } catch {
+        logs = loadAndPruneLocalLogs();
+      }
+    } else {
+      logs = loadAndPruneLocalLogs();
+    }
+
+    if (sess.role !== "admin") {
+      const allowedIds = new Set(cachedRekap.map((r) => r.id));
+      logs = logs.filter((l) => allowedIds.has(l.userId) || l.guruId === sess.id);
+    }
+
+    cachedActivityLogs = logs.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+    drawActivityLogs();
+  }
 
   function fitStudentName() {
     const titleEl = document.getElementById("heroTitleUser");
