@@ -832,22 +832,21 @@ function getNamaSiswaAktif() {
   return 'Siswa NUSA';
 }
 
-/* Gabungkan latar putih + layer cat + layer garis permanen (multiply) + footer nama siswa */
+/* Gabungkan latar putih + layer cat + layer garis permanen (multiply) + teks nama langsung di atas gambar */
 function unduhGambarPNG() {
   if (!activeTemplate) return;
   const paintCanvas = document.getElementById('paintCanvas');
   const overlay = document.getElementById('outlineOverlay');
   const namaSiswa = getNamaSiswaAktif();
-  const footerH = 68;
 
   const out = document.createElement('canvas');
   out.width = CANVAS_W;
-  out.height = CANVAS_H + footerH;
+  out.height = CANVAS_H;
   const ctx = out.getContext('2d');
 
-  // Latar putih penuh
+  // Latar putih penuh sesuai ukuran asli kanvas
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
   // Gambar hasil mewarnai + garis outline
   ctx.drawImage(paintCanvas, 0, 0, CANVAS_W, CANVAS_H);
@@ -855,35 +854,33 @@ function unduhGambarPNG() {
   ctx.drawImage(overlay, 0, 0, CANVAS_W, CANVAS_H);
   ctx.globalCompositeOperation = 'source-over';
 
-  // Footer rapi di bagian bawah (tidak menutupi gambar)
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillRect(0, CANVAS_H, CANVAS_W, footerH);
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, CANVAS_H);
-  ctx.lineTo(CANVAS_W, CANVAS_H);
-  ctx.stroke();
-
-  // Teks "Karya : Nama Siswa" (ukuran font otomatis menyesuaikan jika nama panjang)
+  // Teks "Karya : Nama Siswa" langsung di pojok kiri bawah gambar (dengan outline putih tipis agar selalu terbaca)
   const labelKarya = `Karya : ${namaSiswa}`;
   let fontSize = 26;
-  ctx.fillStyle = '#1e293b';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left';
   while (fontSize > 16) {
     ctx.font = `800 ${fontSize}px "Nunito", "Segoe UI", sans-serif`;
-    if (ctx.measureText(labelKarya).width <= CANVAS_W - 220) break;
+    if (ctx.measureText(labelKarya).width <= CANVAS_W - 260) break;
     fontSize -= 2;
   }
-  ctx.fillText(labelKarya, 24, CANVAS_H + footerH / 2);
+  ctx.textBaseline = 'bottom';
+  ctx.textAlign = 'left';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.strokeText(labelKarya, 24, CANVAS_H - 18);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillText(labelKarya, 24, CANVAS_H - 18);
 
-  // Tanggal di kanan bawah
+  // Tanggal & label NUSA di pojok kanan bawah gambar
   const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+  const labelTgl = `NUSA Belajar · ${tgl}`;
   ctx.font = '700 18px "Nunito", "Segoe UI", sans-serif';
-  ctx.fillStyle = '#64748b';
   ctx.textAlign = 'right';
-  ctx.fillText(`NUSA Belajar · ${tgl}`, CANVAS_W - 24, CANVAS_H + footerH / 2);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.strokeText(labelTgl, CANVAS_W - 24, CANVAS_H - 18);
+  ctx.fillStyle = '#334155';
+  ctx.fillText(labelTgl, CANVAS_W - 24, CANVAS_H - 18);
 
   const namaSlug = namaSiswa.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'siswa';
   const a = document.createElement('a');
