@@ -1,3 +1,4 @@
+/* ================= NUSA AYO MENULIS v9 — MENU TEMATIK, PROGRES PER LEVEL, QUICK-JUMP & WATERMARK NAMA ================= */
 (() => {
   const LEVELS = [
   {
@@ -1632,6 +1633,130 @@
   }
 ];
 
+  const LEVEL_META = {
+    pra: {
+      badge: "Dasar",
+      short: "Pra-Menulis",
+      sub: "Garis lurus, zig-zag & gelombang",
+      icon: "〰️",
+      cat: "dasar",
+      themeNum: 0,
+      unit: "Garis",
+      tags: ["Motorik", "Pemula"],
+      previews: ["━", "∿", "△"]
+    },
+    huruf_besar: {
+      badge: "Level 1",
+      short: "Huruf Besar",
+      sub: "Tebalkan huruf kapital A–Z",
+      icon: "🔤",
+      cat: "dasar",
+      themeNum: 1,
+      unit: "Huruf",
+      tags: ["Kapital", "A–Z"],
+      previews: ["A", "B", "C"]
+    },
+    huruf_kecil: {
+      badge: "Level 2",
+      short: "Huruf Kecil",
+      sub: "Tebalkan huruf kecil a–z",
+      icon: "🔡",
+      cat: "dasar",
+      themeNum: 2,
+      unit: "Huruf",
+      tags: ["Huruf Kecil", "a–z"],
+      previews: ["a", "b", "c"]
+    },
+    angka: {
+      badge: "Level 3",
+      short: "Angka 0–9",
+      sub: "Menulis angka sambil berhitung",
+      icon: "🔢",
+      cat: "dasar",
+      themeNum: 3,
+      unit: "Angka",
+      tags: ["Angka", "0–9"],
+      previews: ["0", "1", "2"]
+    },
+    sukukata: {
+      badge: "Level 4",
+      short: "Suku Kata",
+      sub: "BA, BI, BU, BE, BO dan lainnya",
+      icon: "🧩",
+      cat: "kata",
+      themeNum: 4,
+      unit: "Suku Kata",
+      tags: ["Gabung Huruf", "BA–TO"],
+      previews: ["ba", "bi", "bu"]
+    },
+    kata: {
+      badge: "Level 5",
+      short: "Kata Pendek",
+      sub: "ibu, api, buku, bola, mata",
+      icon: "📘",
+      cat: "kata",
+      themeNum: 5,
+      unit: "Kata",
+      tags: ["Kosakata", "Ringan"],
+      previews: ["ibu", "api", "buku"]
+    },
+    kalimat: {
+      badge: "Level 6",
+      short: "Kalimat Pendek",
+      sub: "25 kalimat 2–3 kata bertahap",
+      icon: "🗣️",
+      cat: "kata",
+      themeNum: 6,
+      unit: "Kalimat",
+      tags: ["Kalimat", "2–3 Kata"],
+      previews: ["ini ibu", "baju", "bola"]
+    },
+    ng_ny_mati: {
+      badge: "Level 7",
+      short: "NG/NY & Huruf Mati",
+      sub: "bunga, kucing, pantai, nyanyi",
+      icon: "🐱",
+      cat: "kata",
+      themeNum: 7,
+      unit: "Kata",
+      tags: ["NG / NY", "Akhiran"],
+      previews: ["bunga", "nyanyi", "pantai"]
+    },
+    tanda_baca: {
+      badge: "Level 8",
+      short: "Tanda Baca & Kapital",
+      sub: "Huruf besar awal, titik, ?, !",
+      icon: "❗",
+      cat: "lanjut",
+      themeNum: 8,
+      unit: "Kalimat",
+      tags: ["Tanda Baca", "Kapital"],
+      previews: [".", "?", "!"]
+    },
+    angka_10_20: {
+      badge: "Level 9",
+      short: "Angka 10–20",
+      sub: "Latihan menulis dua digit angka",
+      icon: "🔟",
+      cat: "lanjut",
+      themeNum: 9,
+      unit: "Angka",
+      tags: ["Dua Digit", "10–20"],
+      previews: ["10", "15", "20"]
+    },
+    dikte: {
+      badge: "Level 10",
+      short: "Mode Dikte Bebas",
+      sub: "Dengar suara lalu tulis sendiri",
+      icon: "🎧",
+      cat: "lanjut",
+      themeNum: 10,
+      unit: "Soal",
+      tags: ["Dikte", "Audio"],
+      previews: ["🔊", "✍️", "⭐"]
+    }
+  };
+
   const TROPHIES = [
     { name: "Pemula Hebat", desc: "Selesaikan 2 latihan menulis", emoji: "🥉", req: 2 },
     { name: "Tangan Terampil", desc: "Kumpulkan 5 bintang menulis", emoji: "🥈", req: 5 },
@@ -1641,10 +1766,15 @@
   ];
 
   const STORAGE_KEY = "nusa_ayo_menulis_v7";
+  const META_KEY = "nusa_ayo_menulis_meta_v1";
+  const ROUTE_KEY = "nusa_menulis_route_v1";
   const MIN_COVERAGE = 0.38;
 
   let state = loadState();
   let viewName = "home";
+  let menuFilter = "all"; // all | dasar | kata | lanjut
+  let menuQuery = "";
+  let levelCache = {};
   let currentLevel = null;
   let currentItems = [];
   let currentIndex = 0;
@@ -1653,6 +1783,7 @@
   let lastPt = null;
   let musicOn = false;
   let sfxOn = true;
+  let sharedAudioCtx = null;
 
   const maskCanvas = document.createElement("canvas");
   const maskCtx = maskCanvas.getContext("2d");
@@ -1673,6 +1804,11 @@
   const statTrophyUnlockedEl = document.getElementById("statTrophyUnlocked");
   const homeProgressFill = document.getElementById("homeProgressFill");
   const heroProgressLabel = document.getElementById("heroProgressLabel");
+  const mnHeroLevelsDone = document.getElementById("mnHeroLevelsDone");
+  const mnResumeBanner = document.getElementById("mnResumeBanner");
+  const mnFilterBar = document.getElementById("mnFilterBar");
+  const mnMenuGrid = document.getElementById("mnMenuGrid");
+  const mnLevelPills = document.getElementById("mnLevelPills");
 
   const trophyModal = document.getElementById("trophyModal");
   const trophyGrid = document.getElementById("trophyGrid");
@@ -1684,12 +1820,14 @@
   const currentLevelTitle = document.getElementById("currentLevelTitle");
   const progressText = document.getElementById("progressText");
   const targetLabel = document.getElementById("targetLabel");
+  const itemDonePill = document.getElementById("itemDonePill");
   const toggleGuide = document.getElementById("toggleGuide");
   const coverageFill = document.getElementById("coverageFill");
   const coverageLabel = document.getElementById("coverageLabel");
   const statusHint = document.getElementById("statusHint");
   const btnPrev = document.getElementById("btnPrev");
   const btnNext = document.getElementById("btnNext");
+  const btnSave = document.getElementById("btnSave");
 
   const canvasWrap = document.getElementById("canvasWrap");
   const guideCanvas = document.getElementById("guideCanvas");
@@ -1701,20 +1839,88 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === "object") {
-        return { stars: Number(saved.stars) || 0, done: saved.done || {} };
+        return {
+          stars: Number(saved.stars) || 0,
+          done: saved.done && typeof saved.done === "object" ? saved.done : {}
+        };
       }
     } catch (_) {}
     return { stars: 0, done: {} };
   }
 
-  function saveState() {
+  function saveState(activityDetail = "") {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_) {}
     if (window.syncNusaStar) {
-      window.syncNusaStar("menulis", state.stars);
+      window.syncNusaStar("menulis", state.stars, activityDetail || undefined);
     }
     updateStats();
+  }
+
+  function loadMeta() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(META_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        return {
+          lastLevel: raw.lastLevel && LEVEL_META[raw.lastLevel] ? raw.lastLevel : "",
+          lastIndex: Math.max(0, Number(raw.lastIndex) || 0),
+          lastTs: Number(raw.lastTs) || 0,
+          totals: raw.totals && typeof raw.totals === "object" ? raw.totals : {}
+        };
+      }
+    } catch (_) {}
+    return { lastLevel: "", lastIndex: 0, lastTs: 0, totals: {} };
+  }
+
+  function saveMeta(meta) {
+    try {
+      localStorage.setItem(META_KEY, JSON.stringify(meta));
+    } catch (_) {}
+  }
+
+  function markLevelVisited(levelId, idx = 0, totalCount = 0) {
+    if (!LEVEL_META[levelId]) return;
+    const meta = loadMeta();
+    meta.lastLevel = levelId;
+    meta.lastIndex = Math.max(0, Number(idx) || 0);
+    meta.lastTs = Date.now();
+    if (totalCount > 0) meta.totals[levelId] = totalCount;
+    saveMeta(meta);
+  }
+
+  function getLevelStats(lvl, meta) {
+    const doneArr = Array.isArray(state.done[lvl.id]) ? state.done[lvl.id] : [];
+    const total = Number((meta && meta.totals && meta.totals[lvl.id]) || lvl.fallback.length || 0);
+    return { doneArr, done: doneArr.length, total };
+  }
+
+  function escapeHtml(str) {
+    return String(str === undefined || str === null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getNamaSiswaAktif() {
+    try {
+      const sess = JSON.parse(localStorage.getItem("nusa_session_v1") || "null");
+      if (sess && (sess.nama || sess.username)) {
+        return String(sess.nama || sess.username).trim();
+      }
+    } catch (_) {}
+    return "Siswa NUSA";
+  }
+
+  function countCompletedLevels(meta) {
+    let completed = 0;
+    LEVELS.forEach((lvl) => {
+      const st = getLevelStats(lvl, meta);
+      if (st.total > 0 && st.done >= st.total) completed++;
+    });
+    return completed;
   }
 
   function updateStats() {
@@ -1723,10 +1929,17 @@
     if (statStarsEl) statStarsEl.textContent = state.stars;
     if (statTrophyUnlockedEl) statTrophyUnlockedEl.textContent = `${unlocked}/${TROPHIES.length}`;
 
-    const goal = 10;
-    const pct = Math.min(100, Math.round((state.stars / goal) * 100));
+    const goal = Math.max(10, Math.ceil((state.stars + 1) / 10) * 10);
+    const currentInTier = state.stars % 10;
+    const pct = state.stars > 0 && currentInTier === 0 ? 100 : Math.round((currentInTier / 10) * 100);
     if (homeProgressFill) homeProgressFill.style.width = `${pct}%`;
-    if (heroProgressLabel) heroProgressLabel.textContent = `${Math.min(state.stars, goal)} / ${goal} ⭐`;
+    if (heroProgressLabel) heroProgressLabel.textContent = `${state.stars} / ${goal} ⭐`;
+
+    if (mnHeroLevelsDone) {
+      const meta = loadMeta();
+      const lvDone = countCompletedLevels(meta);
+      mnHeroLevelsDone.textContent = `${lvDone} / ${LEVELS.length} Level Selesai · 🏆 ${unlocked}/${TROPHIES.length}`;
+    }
   }
 
   function showToast(msg) {
@@ -1742,21 +1955,23 @@
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+      const osc = sharedAudioCtx.createOscillator();
+      const gain = sharedAudioCtx.createGain();
       osc.type = "sine";
       osc.frequency.value = freq;
-      gain.gain.value = 0.08;
+      gain.gain.setValueAtTime(0.08, sharedAudioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + duration);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(sharedAudioCtx.destination);
       osc.start();
-      osc.stop(ctx.currentTime + duration);
+      osc.stop(sharedAudioCtx.currentTime + duration);
     } catch (_) {}
   }
 
   function speak(text) {
-    if (!sfxOn || !("speechSynthesis" in window)) return;
+    if (!sfxOn || !("speechSynthesis" in window) || !text) return;
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
@@ -1781,7 +1996,231 @@
     }
   }
 
-  const ROUTE_KEY = "nusa_menulis_route_v1";
+  /* ================= MENU LEVEL PREMIUM (v9) ================= */
+  function renderResumeBanner(meta) {
+    if (!mnResumeBanner) return;
+    const key = meta.lastLevel;
+    const lvl = LEVELS.find((l) => l.id === key);
+    if (!lvl || !LEVEL_META[key]) {
+      mnResumeBanner.classList.add("hidden");
+      mnResumeBanner.innerHTML = "";
+      return;
+    }
+    const info = LEVEL_META[key];
+    const st = getLevelStats(lvl, meta);
+    const pct = st.total > 0 ? Math.min(100, Math.round((st.done / st.total) * 100)) : 0;
+    const subText = `${info.badge} · ${st.done}/${st.total} selesai (${pct}%)`;
+
+    mnResumeBanner.classList.remove("hidden");
+    mnResumeBanner.innerHTML = `
+      <div class="mn-resume-card mn-theme-${info.themeNum}" role="button" tabindex="0" aria-label="Lanjutkan ${escapeHtml(info.short)}">
+        <div class="mn-resume-thumb">${escapeHtml(info.icon)}</div>
+        <div class="mn-resume-info">
+          <span class="mn-resume-pill">✏️ Lanjutkan Menulis</span>
+          <div class="mn-resume-title">${escapeHtml(info.short)}</div>
+          <div class="mn-resume-sub">${escapeHtml(subText)}</div>
+        </div>
+        <span class="mn-resume-btn">Lanjutkan →</span>
+      </div>
+    `;
+
+    const card = mnResumeBanner.querySelector(".mn-resume-card");
+    const go = () => {
+      playTone(660, 0.08);
+      openLevel(key, { resumeItem: true });
+    };
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  }
+
+  function updateFilterChipsUI() {
+    const wrap = document.getElementById("mnFilterChips");
+    if (!wrap) return;
+    const counts = {
+      all: LEVELS.length,
+      dasar: LEVELS.filter((l) => LEVEL_META[l.id].cat === "dasar").length,
+      kata: LEVELS.filter((l) => LEVEL_META[l.id].cat === "kata").length,
+      lanjut: LEVELS.filter((l) => LEVEL_META[l.id].cat === "lanjut").length
+    };
+    const defs = [
+      { id: "all", label: "Semua", count: counts.all },
+      { id: "dasar", label: "Dasar & Huruf", count: counts.dasar },
+      { id: "kata", label: "Suku Kata & Kalimat", count: counts.kata },
+      { id: "lanjut", label: "Lanjutan & Dikte", count: counts.lanjut }
+    ];
+    wrap.innerHTML = defs.map((d) => `
+      <button type="button" class="mn-filter-chip${menuFilter === d.id ? " is-active" : ""}" data-mn-cat="${d.id}">
+        ${d.label} <b>${d.count}</b>
+      </button>
+    `).join("");
+    wrap.querySelectorAll("[data-mn-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playTone(540, 0.05);
+        menuFilter = btn.dataset.mnCat;
+        updateFilterChipsUI();
+        renderMenuGridOnly();
+      });
+    });
+  }
+
+  function ensureFilterBar() {
+    if (!mnFilterBar) return;
+    if (mnFilterBar.dataset.ready === "1") {
+      updateFilterChipsUI();
+      return;
+    }
+    mnFilterBar.dataset.ready = "1";
+    mnFilterBar.innerHTML = `
+      <div class="mn-filter-group" id="mnFilterChips"></div>
+      <div class="mn-search-wrap">
+        <span class="mn-search-ico" aria-hidden="true">🔍</span>
+        <input id="mnSearchInput" class="mn-search-input" type="search" placeholder="Cari materi menulis..." autocomplete="off" />
+      </div>
+    `;
+    const input = document.getElementById("mnSearchInput");
+    if (input) {
+      input.addEventListener("input", (e) => {
+        menuQuery = (e.target.value || "").trim().toLowerCase();
+        renderMenuGridOnly();
+      });
+    }
+    updateFilterChipsUI();
+  }
+
+  function renderMenuGridOnly() {
+    if (!mnMenuGrid) return;
+    const meta = loadMeta();
+    const filtered = LEVELS.filter((lvl) => {
+      const info = LEVEL_META[lvl.id];
+      if (!info) return false;
+      if (menuFilter !== "all" && info.cat !== menuFilter) return false;
+      if (menuQuery) {
+        const hay = `${info.badge} ${info.short} ${info.sub} ${(info.tags || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(menuQuery)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      mnMenuGrid.innerHTML = `
+        <div class="mn-empty-state">
+          <div class="mn-empty-ico">✏️</div>
+          <div class="mn-empty-title">Materi tidak ditemukan</div>
+          <p class="mn-empty-sub">Coba ganti kata pencarian atau pilih tab "Semua".</p>
+          <button type="button" class="mn-reset-btn" id="mnResetFilter">Tampilkan Semua</button>
+        </div>
+      `;
+      document.getElementById("mnResetFilter")?.addEventListener("click", () => {
+        menuFilter = "all";
+        menuQuery = "";
+        const s = document.getElementById("mnSearchInput");
+        if (s) s.value = "";
+        updateFilterChipsUI();
+        renderMenuGridOnly();
+      });
+      return;
+    }
+
+    mnMenuGrid.innerHTML = filtered.map((lvl) => {
+      const info = LEVEL_META[lvl.id];
+      const st = getLevelStats(lvl, meta);
+      const isComplete = st.total > 0 && st.done >= st.total;
+      const pct = st.total > 0 ? Math.min(100, Math.round((st.done / st.total) * 100)) : 0;
+      const countChip = `${st.total} ${info.unit}`;
+      const starPill = isComplete ? "🏆 Lulus!" : `⭐ ${st.done}`;
+      const progLeft = `${st.done} / ${st.total} Selesai`;
+      const ctaText = isComplete ? "Ulangi →" : (st.done > 0 ? "Lanjut →" : "Mulai →");
+      const extraCount = st.total > info.previews.length ? st.total - info.previews.length : 0;
+
+      return `
+        <button type="button" class="mn-card mn-theme-${info.themeNum}${isComplete ? " is-complete" : ""}" data-level="${lvl.id}">
+          <div class="mn-deco" aria-hidden="true"></div>
+          <div class="mn-top">
+            <div class="mn-top-left">
+              <span class="mn-badge">${escapeHtml(info.badge)}</span>
+              <span class="mn-count-chip">${escapeHtml(countChip)}</span>
+            </div>
+            <span class="mn-star-pill">${starPill}</span>
+          </div>
+          <div class="mn-body">
+            <div class="mn-icon">${escapeHtml(info.icon)}</div>
+            <div class="mn-text">
+              <h3 class="mn-title">${escapeHtml(info.short)}</h3>
+              <p class="mn-sub">${escapeHtml(info.sub)}</p>
+              <div class="mn-tags">
+                ${(info.tags || []).map((tg) => `<span class="mn-tag">${escapeHtml(tg)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="mn-preview-strip" aria-hidden="true">
+            ${(info.previews || []).map((pv, i) => `
+              <span class="mn-mini-chip mc-${i}">${escapeHtml(pv)}</span>
+            `).join("")}
+            ${extraCount > 0 ? `<span class="mn-mini-more">+${extraCount}</span>` : ""}
+            ${meta.lastLevel === lvl.id ? `<span class="mn-last-tag">Terakhir</span>` : ""}
+          </div>
+          <div class="mn-footer">
+            <div class="mn-prog-wrap">
+              <div class="mn-prog-row">
+                <span class="mn-prog-text">${escapeHtml(progLeft)}</span>
+                <span class="mn-prog-pct">${pct}%</span>
+              </div>
+              <div class="mn-prog-track"><span style="width:${pct}%"></span></div>
+            </div>
+            <span class="mn-cta">${ctaText}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    mnMenuGrid.querySelectorAll(".mn-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        playTone(660, 0.08);
+        openLevel(card.dataset.level);
+      });
+    });
+  }
+
+  function renderMenuCards() {
+    const meta = loadMeta();
+    renderResumeBanner(meta);
+    ensureFilterBar();
+    renderMenuGridOnly();
+    updateStats();
+  }
+
+  function renderLevelPills(activeId) {
+    if (!mnLevelPills) return;
+    mnLevelPills.innerHTML = LEVELS.map((lvl) => {
+      const info = LEVEL_META[lvl.id];
+      const activeCls = lvl.id === activeId ? " is-active" : "";
+      return `
+        <button type="button" class="mn-lv-pill mn-pill-${info.themeNum}${activeCls}" data-lv-jump="${lvl.id}">
+          <span>${escapeHtml(info.icon)}</span>
+          <span>${escapeHtml(info.badge)}</span>
+        </button>
+      `;
+    }).join("");
+
+    mnLevelPills.querySelectorAll("[data-lv-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.lvJump;
+        if (target && (!currentLevel || currentLevel.id !== target)) {
+          playTone(600, 0.06);
+          openLevel(target);
+        }
+      });
+    });
+
+    const activePill = mnLevelPills.querySelector(".is-active");
+    if (activePill && typeof activePill.scrollIntoView === "function") {
+      activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+
+  /* ================= NAVIGASI ================= */
   function saveRoute(name, levelId = "") {
     try {
       sessionStorage.setItem(ROUTE_KEY, JSON.stringify({ view: name, level: levelId }));
@@ -1800,6 +2239,9 @@
     levelView.classList.toggle("hidden", name !== "level");
     btnBack.classList.toggle("hidden", name === "menu");
     headerTitle.textContent = name === "level" && currentLevel ? currentLevel.title : "NUSA Ayo Menulis";
+    if (name === "menu") {
+      renderMenuCards();
+    }
     saveRoute(name, name === "level" && currentLevel ? currentLevel.id : "");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1813,8 +2255,8 @@
       div.innerHTML = `
         <div class="trophy-icon">${unlocked ? t.emoji : "🔒"}</div>
         <div class="trophy-info">
-          <h4>${t.name}</h4>
-          <p>${t.desc}</p>
+          <h4>${escapeHtml(t.name)}</h4>
+          <p>${escapeHtml(t.desc)}</p>
         </div>
         <span class="trophy-status">${unlocked ? "Terbuka" : `${t.req} ⭐`}</span>
       `;
@@ -1823,22 +2265,34 @@
   }
 
   async function loadLevelItems(lvl) {
+    if (levelCache[lvl.id]) return levelCache[lvl.id];
     try {
       const res = await fetch(lvl.file, { cache: "no-store" });
       if (!res.ok) throw new Error("not found");
       const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) return data;
+      if (Array.isArray(data) && data.length > 0) {
+        levelCache[lvl.id] = data;
+        return data;
+      }
     } catch (_) {}
+    levelCache[lvl.id] = lvl.fallback;
     return lvl.fallback;
   }
 
-  async function openLevel(levelId) {
+  async function openLevel(levelId, opts = {}) {
     const lvl = LEVELS.find((l) => l.id === levelId);
     if (!lvl) return;
     currentLevel = lvl;
     currentItems = await loadLevelItems(lvl);
-    currentIndex = 0;
+    const meta = loadMeta();
+    if (opts.resumeItem && meta.lastLevel === levelId && meta.lastIndex < currentItems.length) {
+      currentIndex = meta.lastIndex;
+    } else {
+      currentIndex = 0;
+    }
+    markLevelVisited(levelId, currentIndex, currentItems.length);
     showView("level");
+    renderLevelPills(levelId);
     currentLevelTitle.textContent = lvl.title;
     resizeCanvases();
     loadCurrentItem();
@@ -1848,6 +2302,7 @@
     });
   }
 
+  /* ================= CANVAS TRACING ================= */
   function resizeCanvases() {
     const rect = canvasWrap.getBoundingClientRect();
     const w = Math.max(280, Math.round(rect.width || canvasWrap.clientWidth || 320));
@@ -1858,6 +2313,12 @@
     });
   }
 
+  function refreshDonePill(item) {
+    if (!itemDonePill || !currentLevel || !item) return;
+    const doneArr = Array.isArray(state.done[currentLevel.id]) ? state.done[currentLevel.id] : [];
+    itemDonePill.classList.toggle("hidden", !doneArr.includes(item.label));
+  }
+
   function loadCurrentItem() {
     const item = currentItems[currentIndex];
     if (!item) return;
@@ -1865,9 +2326,11 @@
     progressText.textContent = `${currentIndex + 1} / ${total}`;
     stageProgressFill.style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
     targetLabel.textContent = item.hideGuide ? "Dengar suara & tulis sendiri 🎧" : item.label;
+    refreshDonePill(item);
     toggleGuide.checked = !item.hideGuide;
     btnPrev.disabled = currentIndex === 0;
     btnNext.textContent = currentIndex === total - 1 ? "Selesai 🏆" : "Lanjut ➜";
+    if (currentLevel) markLevelVisited(currentLevel.id, currentIndex, total);
     clearDrawing();
     drawGuide(item);
     speak(item.speak || `Ayo tulis ${item.label}`);
@@ -2128,11 +2591,69 @@
     if (!state.done[currentLevel.id].includes(item.label)) {
       state.done[currentLevel.id].push(item.label);
       state.stars += 1;
-      saveState();
+      const detail = `${currentLevel.title} — "${item.hideGuide ? (item.text || item.label) : item.label}"`;
+      saveState(detail);
+      refreshDonePill(item);
       showToast("⭐ +1 Bintang didapat!");
       return true;
     }
     return false;
+  }
+
+  function saveWritingPNG() {
+    const item = currentItems[currentIndex];
+    if (!item || !currentLevel) return;
+    const namaSiswa = getNamaSiswaAktif();
+    const out = document.createElement("canvas");
+    out.width = drawCanvas.width;
+    out.height = drawCanvas.height;
+    const oc = out.getContext("2d");
+
+    oc.fillStyle = "#ffffff";
+    oc.fillRect(0, 0, out.width, out.height);
+    if (toggleGuide.checked) {
+      oc.globalAlpha = 0.55;
+      oc.drawImage(guideCanvas, 0, 0);
+      oc.globalAlpha = 1;
+    }
+    oc.drawImage(drawCanvas, 0, 0);
+
+    // Watermark "Karya : Nama Siswa" langsung di pojok kiri bawah tanpa border putih
+    const labelKarya = `Karya : ${namaSiswa}`;
+    let fontSize = Math.max(14, Math.min(20, Math.round(out.width * 0.032)));
+    while (fontSize > 11) {
+      oc.font = `800 ${fontSize}px "Nunito", "Segoe UI", sans-serif`;
+      if (oc.measureText(labelKarya).width <= out.width - 180) break;
+      fontSize -= 1;
+    }
+    oc.textBaseline = "bottom";
+    oc.textAlign = "left";
+    oc.lineJoin = "round";
+    oc.lineWidth = 4;
+    oc.strokeStyle = "rgba(255, 255, 255, 0.92)";
+    oc.strokeText(labelKarya, 14, out.height - 10);
+    oc.fillStyle = "#0f172a";
+    oc.fillText(labelKarya, 14, out.height - 10);
+
+    const tgl = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    const labelTgl = `NUSA Belajar · ${tgl}`;
+    const tglSize = Math.max(10, Math.min(14, Math.round(out.width * 0.022)));
+    oc.font = `700 ${tglSize}px "Nunito", "Segoe UI", sans-serif`;
+    oc.textAlign = "right";
+    oc.lineWidth = 3;
+    oc.strokeStyle = "rgba(255, 255, 255, 0.92)";
+    oc.strokeText(labelTgl, out.width - 14, out.height - 10);
+    oc.fillStyle = "#334155";
+    oc.fillText(labelTgl, out.width - 14, out.height - 10);
+
+    const namaSlug = namaSiswa.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "siswa";
+    const itemSlug = String(item.label || "tulisan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "latihan";
+    const a = document.createElement("a");
+    a.download = `nusa-menulis-${currentLevel.id}-${itemSlug}-${namaSlug}.png`;
+    a.href = out.toDataURL("image/png");
+    a.click();
+    playTone(784, 0.14);
+    showToast(`Tulisan ${namaSiswa} berhasil disimpan! 💾`);
   }
 
   // Event Binding
@@ -2157,13 +2678,9 @@
     if (viewName === "level") showView("menu");
     else showView("home");
   });
-  on(brandHome, "click", () => { if (viewName === "level") showView("menu"); else window.location.href = "../../index.html"; });
-
-  document.querySelectorAll(".menu-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      playTone(660, 0.08);
-      openLevel(card.dataset.level);
-    });
+  on(brandHome, "click", () => {
+    if (viewName === "level") showView("menu");
+    else window.location.href = "../../index.html";
   });
 
   on(btnMusic, "click", async () => {
@@ -2210,6 +2727,7 @@
     clearDrawing();
     showToast("🧽 Kanvas dibersihkan");
   });
+  on(btnSave, "click", saveWritingPNG);
   on(document.getElementById("btnCheck"), "click", () => checkCoverage(true));
   on(document.getElementById("btnSpeak"), "click", () => {
     const item = currentItems[currentIndex];
