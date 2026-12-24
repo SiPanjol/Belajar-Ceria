@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=23" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
   <link rel="stylesheet" href="style.css?v=20" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
@@ -121,9 +121,9 @@
 
     <!-- 2. MENU LEVEL -->
     <main id="menuView" class="view">
-      <section class="hero-card compact-hero">
+      <section class="hero-card compact-hero mod-hero-cyan">
         <div class="hero-logo-wrap">
-          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <img src="../../assets/maskot_nusa.gif" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="hero-mascot-fallback hidden" aria-hidden="true">🧩</span>
         </div>
         <div class="hero-text">
@@ -135,6 +135,24 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 11 ⭐</span>
           </div>
+        </div>
+      
+        <div class="hero-scene-wrap" aria-hidden="true">
+          <svg viewBox="0 0 110 84" fill="none">
+            <g class="svg-float">
+              <rect x="22" y="34" width="28" height="28" rx="7" fill="#ffffff" fill-opacity="0.94"/>
+              <circle cx="50" cy="48" r="6" fill="#ffffff" fill-opacity="0.94"/>
+            </g>
+            <g class="svg-float-2">
+              <rect x="56" y="24" width="28" height="28" rx="7" fill="#a5f3fc"/>
+              <circle cx="70" cy="52" r="6" fill="#a5f3fc"/>
+            </g>
+            <g class="svg-pulse">
+              <circle cx="36" cy="20" r="8" fill="#fde047"/>
+              <line x1="36" y1="6" x2="36" y2="10" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="22" y1="20" x2="26" y2="20" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
         </div>
       </section>
 
