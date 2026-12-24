@@ -1044,10 +1044,30 @@ html, body {
 }
 
 #childNameDisplay {
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: inline;
   white-space: nowrap;
+}
+
+.name-chip {
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.hero-nowrap.is-wrapped {
+  display: inline;
+  white-space: normal;
+}
+
+.name-chip.is-wrapped {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding: 4px 12px;
+}
+
+.name-chip.is-wrapped #childNameDisplay {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 960px) {
