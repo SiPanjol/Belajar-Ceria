@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=26" />
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=22" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('mengaji', '../../index.html');</script>
@@ -171,6 +171,9 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
           </div>
+          <div class="mj-hero-meta-row">
+            <span id="mjHeroLevelsDone" class="mj-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
+          </div>
         </div>
       
         <div class="hero-scene-wrap" aria-hidden="true">
@@ -185,165 +188,14 @@
         </div>
       </section>
 
-      <div class="menu-grid">
-        <button class="menu-card az-card" data-level="hijaiyah">
-          <div class="menu-top">
-            <span class="badge">Dasar</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">ا</div>
-            <div>
-              <h3>Papan Hijaiyah</h3>
-              <p>Kenal 29 huruf Alif sampai Ya</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l1-card" data-level="level1">
-          <div class="menu-top">
-            <span class="badge">Level 1</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">اَ</div>
-            <div>
-              <h3>Harakat Fathah</h3>
-              <p>Bunyi A, Ba, Ta, Tsa, Ja...</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l2-card" data-level="level2">
-          <div class="menu-top">
-            <span class="badge">Level 2</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">بِ</div>
-            <div>
-              <h3>Kasrah &amp; Dhammah</h3>
-              <p>Bunyi I dan U dasar</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l3-card" data-level="level3">
-          <div class="menu-top">
-            <span class="badge">Level 3</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">اً</div>
-            <div>
-              <h3>Harakat Tanwin</h3>
-              <p>Fathatain, Kasratain, Dhammatain</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l4-card" data-level="level4">
-          <div class="menu-top">
-            <span class="badge">Level 4</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">بَتَ</div>
-            <div>
-              <h3>Huruf Sambung</h3>
-              <p>Latihan bentuk awal, tengah, akhir</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l5-card" data-level="level5">
-          <div class="menu-top">
-            <span class="badge">Level 5</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">بْ</div>
-            <div>
-              <h3>Tanda Sukun</h3>
-              <p>Huruf mati dan qalqalah ringan</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l1-card" data-level="level6">
-          <div class="menu-top">
-            <span class="badge">Level 6</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">بّ</div>
-            <div>
-              <h3>Tanda Tasydid</h3>
-              <p>Menekan bunyi huruf ganda</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l4-card" data-level="level7">
-          <div class="menu-top">
-            <span class="badge">Level 7</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">بَا</div>
-            <div>
-              <h3>Mad Thabi'i</h3>
-              <p>Latihan panjang 2 harakat</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l2-card" data-level="level8">
-          <div class="menu-top">
-            <span class="badge">Level 8</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">📖</div>
-            <div>
-              <h3>Frasa Pendek</h3>
-              <p>Gabungan kata &amp; bacaan ringan</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l3-card" data-level="level9">
-          <div class="menu-top">
-            <span class="badge">Level 9</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🤲</div>
-            <div>
-              <h3>Doa Harian</h3>
-              <p>8 doa pilihan sehari-hari</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l5-card" data-level="level10">
-          <div class="menu-top">
-            <span class="badge">Level 10</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🌙</div>
-            <div>
-              <h3>Surat Pendek</h3>
-              <p>12 surat Juz Amma + murotal</p>
-            </div>
-          </div>
-        </button>
-      </div>
+      <div id="mjResumeBanner" class="hidden"></div>
+      <div id="mjFilterBar" class="mj-filter-bar"></div>
+      <div id="mjMenuGrid" class="menu-grid mj-menu-grid"></div>
     </main>
 
     <!-- 3. HALAMAN BELAJAR & KUIS -->
     <main id="levelView" class="view hidden">
+      <nav id="mjLevelPills" class="mj-level-pills" aria-label="Pilih Level Cepat"></nav>
       <div class="mode-tabs">
         <button id="tabLearn" class="tab-btn active">📖 Belajar</button>
         <button id="tabQuiz" class="tab-btn">🎯 Kuis Mini</button>
@@ -373,6 +225,6 @@
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
   <script src="../../shared/nusa_tts.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
