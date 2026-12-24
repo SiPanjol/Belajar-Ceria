@@ -313,6 +313,38 @@
     setTxt("heroTrophies", `${unlocked} / ${TROPHIES.length}`);
     setTxt("nextGoalLabel", `${total} / 20`);
 
+    const activeCard = document.getElementById("heroActiveCard");
+    if (activeCard) {
+      const showAktif = !!(sess && sess.role === "siswa");
+      activeCard.classList.toggle("hidden", !showAktif);
+      if (showAktif) {
+        const exp = normalizeDateStr(sess.aktifSampai);
+        const icoEl = document.getElementById("heroActiveIcon");
+        const valEl = document.getElementById("heroActiveVal");
+        const lblEl = document.getElementById("heroActiveLabel");
+        if (!exp) {
+          if (icoEl) icoEl.textContent = "♾️";
+          if (valEl) { valEl.textContent = "Selamanya"; valEl.style.color = "#047857"; }
+          if (lblEl) lblEl.textContent = "Masa Aktif Akun";
+        } else {
+          const today = todayDateStr();
+          const p1 = today.split("-").map(Number);
+          const p2 = exp.split("-").map(Number);
+          const diffDays = Math.round((new Date(p2[0], p2[1] - 1, p2[2]) - new Date(p1[0], p1[1] - 1, p1[2])) / 86400000);
+          if (valEl) valEl.textContent = formatTanggalIndo(exp);
+          if (diffDays <= 7) {
+            if (icoEl) icoEl.textContent = "⏳";
+            if (valEl) valEl.style.color = "#b45309";
+            if (lblEl) lblEl.textContent = diffDays <= 0 ? "Berakhir Hari Ini" : `Sisa ${diffDays} Hari Lagi`;
+          } else {
+            if (icoEl) icoEl.textContent = "✅";
+            if (valEl) valEl.style.color = "#15803d";
+            if (lblEl) lblEl.textContent = "Aktif Sampai";
+          }
+        }
+      }
+    }
+
     const fill = document.getElementById("heroProgressFill");
     if (fill) fill.style.width = `${pct}%`;
 
