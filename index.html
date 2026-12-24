@@ -454,6 +454,10 @@
         <select id="newStudentGuru" class="form-input hidden" aria-label="Nama Guru">
           <option value="">Pilih Nama Guru...</option>
         </select>
+        <div class="akses-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <label for="newStudentAktifSampai" class="akses-title" style="margin:0;">📅 Aktif Sampai Tanggal <small style="font-weight:600;color:#64748b;">(kosongkan = aktif selamanya)</small></label>
+          <input id="newStudentAktifSampai" class="form-input" type="date" style="width:auto;min-width:175px;padding:7px 12px;font-size:0.86rem;" aria-label="Aktif Sampai Tanggal" />
+        </div>
         <div class="akses-box">
           <div class="akses-title">Izin Akses Modul Siswa (centang yang diperbolehkan)</div>
           <div id="newAksesCheckboxes" class="akses-grid">
@@ -479,6 +483,34 @@
       </div>
       <div id="studentRekapList" class="rekap-list td-rekap-list">
         <p class="rekap-empty">Memuat data siswa...</p>
+      </div>
+    </section>
+    <!-- Panel Log Aktivitas Siswa (Auto-Hapus 7 Hari) -->
+    <section class="td-panel">
+      <div class="td-panel-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <h2>📜 Log Aktivitas Siswa (7 Hari Terakhir)</h2>
+          <p>Riwayat belajar otomatis tercatat. Data lebih dari 7 hari akan dihapus otomatis agar tetap ringan.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <select id="filterLogSiswa" class="form-input" style="width:auto;padding:7px 12px;font-size:0.84rem;" aria-label="Filter Siswa">
+            <option value="">Semua Siswa</option>
+          </select>
+          <select id="filterLogModul" class="form-input" style="width:auto;padding:7px 12px;font-size:0.84rem;" aria-label="Filter Modul">
+            <option value="">Semua Modul</option>
+            <option value="membaca">📖 Membaca</option>
+            <option value="menulis">✏️ Menulis</option>
+            <option value="berhitung">🔢 Berhitung</option>
+            <option value="menggambar">🎨 Menggambar</option>
+            <option value="mewarnai">🖌️ Mewarnai</option>
+            <option value="mengaji">🕌 Mengaji</option>
+            <option value="bahasa">🌍 4 Bahasa</option>
+            <option value="logika">🧩 Logika</option>
+          </select>
+        </div>
+      </div>
+      <div id="activityLogList" class="rekap-list td-rekap-list">
+        <p class="rekap-empty">Memuat log aktivitas...</p>
       </div>
     </section>
   </main>
@@ -622,6 +654,11 @@
           <select id="editUserGuru" class="form-input"></select>
         </div>
 
+        <div id="editAktifSampaiGroup" class="hidden">
+          <label class="form-label" for="editUserAktifSampai">📅 Aktif Sampai Tanggal <small style="font-weight:600;color:#64748b;">(kosongkan = aktif selamanya)</small></label>
+          <input id="editUserAktifSampai" class="form-input" type="date" />
+        </div>
+
         <div id="editAksesGroup" class="hidden">
           <label class="form-label">Izin Akses Modul</label>
           <div id="editAksesCheckboxes" class="akses-grid">
@@ -648,7 +685,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="config.js?v=20"></script>
-  <script src="hub.js?v=28"></script>
+  <script src="hub.js?v=30"></script>
   <script src="../../shared/nusa_tts.js?v=1"></script>
 </body>
 </html>
