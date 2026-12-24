@@ -1,15 +1,187 @@
+/* ================= NUSA AYO MENGAJI v6 — MENU TEMATIK, PROGRES PER LEVEL & QUICK-JUMP ================= */
+
+const LEVEL_KEYS = [
+  "hijaiyah", "level1", "level2", "level3", "level4",
+  "level5", "level6", "level7", "level8", "level9", "level10"
+];
+
 const LEVEL_META = {
-  hijaiyah: { title: "Papan Hijaiyah", file: "data/hijaiyah.json" },
-  level1: { title: "Level 1: Harakat Fathah", file: "data/level1.json" },
-  level2: { title: "Level 2: Kasrah & Dhammah", file: "data/level2.json" },
-  level3: { title: "Level 3: Harakat Tanwin", file: "data/level3.json" },
-  level4: { title: "Level 4: Huruf Sambung", file: "data/level4.json" },
-  level5: { title: "Level 5: Tanda Sukun", file: "data/level5.json" },
-  level6: { title: "Level 6: Tanda Tasydid", file: "data/level6.json" },
-  level7: { title: "Level 7: Mad Thabi'i", file: "data/level7.json" },
-  level8: { title: "Level 8: Frasa Pendek", file: "data/level8.json" },
-  level9: { title: "Level 9: Doa Harian", file: "data/level9.json" },
-  level10: { title: "Level 10: Surat Pendek", file: "data/level10.json" }
+  hijaiyah: {
+    title: "Papan Hijaiyah",
+    badge: "Dasar",
+    short: "Papan Hijaiyah",
+    sub: "Kenal 29 huruf Alif sampai Ya",
+    icon: "ا",
+    isArabIcon: true,
+    cat: "dasar",
+    themeNum: 0,
+    knownTotal: 29,
+    unit: "Huruf",
+    tags: ["Audio Arab", "Pemula"],
+    previews: ["ا", "ب", "ت"],
+    previewArab: true,
+    file: "data/hijaiyah.json"
+  },
+  level1: {
+    title: "Level 1: Harakat Fathah",
+    badge: "Level 1",
+    short: "Harakat Fathah",
+    sub: "Bunyi A, Ba, Ta, Tsa, Ja...",
+    icon: "اَ",
+    isArabIcon: true,
+    cat: "dasar",
+    themeNum: 1,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Fathah", "Bunyi A"],
+    previews: ["اَ", "بَ", "تَ"],
+    previewArab: true,
+    file: "data/level1.json"
+  },
+  level2: {
+    title: "Level 2: Kasrah & Dhammah",
+    badge: "Level 2",
+    short: "Kasrah & Dhammah",
+    sub: "Bunyi I dan U dasar",
+    icon: "بِ",
+    isArabIcon: true,
+    cat: "dasar",
+    themeNum: 2,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Kasrah", "Dhammah"],
+    previews: ["بِ", "بُ", "تِ"],
+    previewArab: true,
+    file: "data/level2.json"
+  },
+  level3: {
+    title: "Level 3: Harakat Tanwin",
+    badge: "Level 3",
+    short: "Harakat Tanwin",
+    sub: "Fathatain, Kasratain, Dhammatain",
+    icon: "اً",
+    isArabIcon: true,
+    cat: "dasar",
+    themeNum: 3,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Tanwin", "An-In-Un"],
+    previews: ["اً", "اٍ", "اٌ"],
+    previewArab: true,
+    file: "data/level3.json"
+  },
+  level4: {
+    title: "Level 4: Huruf Sambung",
+    badge: "Level 4",
+    short: "Huruf Sambung",
+    sub: "Latihan bentuk awal, tengah, akhir",
+    icon: "بَتَ",
+    isArabIcon: true,
+    cat: "tajwid",
+    themeNum: 4,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Sambung", "Awal–Akhir"],
+    previews: ["بَـ", "ـتَـ", "ـثَ"],
+    previewArab: true,
+    file: "data/level4.json"
+  },
+  level5: {
+    title: "Level 5: Tanda Sukun",
+    badge: "Level 5",
+    short: "Tanda Sukun",
+    sub: "Huruf mati dan qalqalah ringan",
+    icon: "بْ",
+    isArabIcon: true,
+    cat: "tajwid",
+    themeNum: 5,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Sukun", "Qalqalah"],
+    previews: ["أَبْ", "إِبْ", "أُبْ"],
+    previewArab: true,
+    file: "data/level5.json"
+  },
+  level6: {
+    title: "Level 6: Tanda Tasydid",
+    badge: "Level 6",
+    short: "Tanda Tasydid",
+    sub: "Menekan bunyi huruf ganda",
+    icon: "بّ",
+    isArabIcon: true,
+    cat: "tajwid",
+    themeNum: 6,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Tasydid", "Huruf Ganda"],
+    previews: ["أَبَّ", "رَبِّ", "إِنَّ"],
+    previewArab: true,
+    file: "data/level6.json"
+  },
+  level7: {
+    title: "Level 7: Mad Thabi'i",
+    badge: "Level 7",
+    short: "Mad Thabi'i",
+    sub: "Latihan panjang 2 harakat",
+    icon: "بَا",
+    isArabIcon: true,
+    cat: "tajwid",
+    themeNum: 7,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Mad", "2 Harakat"],
+    previews: ["بَا", "بِي", "بُو"],
+    previewArab: true,
+    file: "data/level7.json"
+  },
+  level8: {
+    title: "Level 8: Frasa Pendek",
+    badge: "Level 8",
+    short: "Frasa Pendek",
+    sub: "Gabungan kata & bacaan ringan",
+    icon: "📖",
+    isArabIcon: false,
+    cat: "tajwid",
+    themeNum: 8,
+    knownTotal: 0,
+    unit: "Materi",
+    tags: ["Frasa", "Bacaan"],
+    previews: ["بِسْمِ", "الْحَمْدُ", "شُكْرًا"],
+    previewArab: true,
+    file: "data/level8.json"
+  },
+  level9: {
+    title: "Level 9: Doa Harian",
+    badge: "Level 9",
+    short: "Doa Harian",
+    sub: "8 doa pilihan sehari-hari",
+    icon: "🤲",
+    isArabIcon: false,
+    cat: "hafalan",
+    themeNum: 9,
+    knownTotal: 8,
+    unit: "Doa",
+    tags: ["Hafalan", "Audio Doa"],
+    previews: ["🤲", "🍽️", "😴"],
+    previewArab: false,
+    file: "data/level9.json"
+  },
+  level10: {
+    title: "Level 10: Surat Pendek",
+    badge: "Level 10",
+    short: "Surat Pendek",
+    sub: "12 surat Juz Amma + murotal",
+    icon: "🌙",
+    isArabIcon: false,
+    cat: "hafalan",
+    themeNum: 10,
+    knownTotal: 12,
+    unit: "Surat",
+    tags: ["Juz Amma", "Murotal"],
+    previews: ["الفاتحة", "الإخلاص", "الفلق"],
+    previewArab: true,
+    file: "data/level10.json"
+  }
 };
 
 const TROPHIES = [
@@ -20,10 +192,83 @@ const TROPHIES = [
   { id: "t5", icon: "👑", name: "Hafizh Cilik NUSA", req: 50 }
 ];
 
+const PROGRESS_KEY = "nusa_ayo_mengaji_progress_v1";
+
+function loadProgressData() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      return {
+        lastLevel: raw.lastLevel && LEVEL_META[raw.lastLevel] ? raw.lastLevel : "",
+        lastIndex: Number(raw.lastIndex) || 0,
+        lastMode: raw.lastMode === "quiz" ? "quiz" : "learn",
+        lastTs: Number(raw.lastTs) || 0,
+        levels: raw.levels && typeof raw.levels === "object" ? raw.levels : {}
+      };
+    }
+  } catch (_) {}
+  return { lastLevel: "", lastIndex: 0, lastMode: "learn", lastTs: 0, levels: {} };
+}
+
+function saveProgressData(data) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+  } catch (_) {}
+}
+
+function getLevelProgress(prog, key) {
+  const rec = (prog.levels && prog.levels[key]) || {};
+  const meta = LEVEL_META[key];
+  const doneArr = Array.isArray(rec.done) ? rec.done : [];
+  const total = Number(rec.total) || (meta ? meta.knownTotal : 0) || 0;
+  const stars = Number(rec.stars) || 0;
+  return { doneArr, done: doneArr.length, total, stars };
+}
+
+function markLevelVisited(key, idx = 0, mode = "learn", total = 0) {
+  const prog = loadProgressData();
+  if (!prog.levels[key]) prog.levels[key] = { stars: 0, done: [], total: 0 };
+  if (total > 0) prog.levels[key].total = total;
+  prog.lastLevel = key;
+  prog.lastIndex = Math.max(0, Number(idx) || 0);
+  prog.lastMode = mode === "quiz" ? "quiz" : "learn";
+  prog.lastTs = Date.now();
+  saveProgressData(prog);
+}
+
+function markItemDone(key, itemId, addLevelStars = 0) {
+  if (!key || !LEVEL_META[key]) return;
+  const prog = loadProgressData();
+  if (!prog.levels[key]) prog.levels[key] = { stars: 0, done: [], total: 0 };
+  const lv = prog.levels[key];
+  if (!Array.isArray(lv.done)) lv.done = [];
+  const idStr = String(itemId);
+  if (idStr !== "" && !lv.done.includes(idStr)) {
+    lv.done.push(idStr);
+  }
+  if (addLevelStars > 0) {
+    lv.stars = (Number(lv.stars) || 0) + addLevelStars;
+  }
+  prog.lastLevel = key;
+  prog.lastTs = Date.now();
+  saveProgressData(prog);
+}
+
+function escapeHtml(str) {
+  return String(str === undefined || str === null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const state = {
   screen: "home", // "home" | "menu" | "level"
   currentLevel: null,
   mode: "learn",
+  menuFilter: "all", // "all" | "dasar" | "tajwid" | "hafalan"
+  menuQuery: "",
   cache: {},
   surahCache: {},
   itemIndex: 0,
@@ -58,6 +303,11 @@ const els = {
   statTrophyUnlocked: document.getElementById("statTrophyUnlocked"),
   homeProgressFill: document.getElementById("homeProgressFill"),
   heroProgressLabel: document.getElementById("heroProgressLabel"),
+  mjHeroLevelsDone: document.getElementById("mjHeroLevelsDone"),
+  mjResumeBanner: document.getElementById("mjResumeBanner"),
+  mjFilterBar: document.getElementById("mjFilterBar"),
+  mjMenuGrid: document.getElementById("mjMenuGrid"),
+  mjLevelPills: document.getElementById("mjLevelPills"),
   tabLearn: document.getElementById("tabLearn"),
   tabQuiz: document.getElementById("tabQuiz"),
   loadingBox: document.getElementById("loadingBox"),
@@ -183,18 +433,33 @@ els.btnSfx.addEventListener("click", () => {
   if (state.sfxEnabled) sfx.pop();
 });
 
-// --- Bintang & Piala ---
+// --- Bintang, Piala & Statistik Hero ---
+function countCompletedLevels(prog) {
+  let completed = 0;
+  LEVEL_KEYS.forEach((k) => {
+    const lp = getLevelProgress(prog, k);
+    if (lp.total > 0 && lp.done >= lp.total) completed++;
+  });
+  return completed;
+}
+
 function updateStarUI() {
   els.starCount.textContent = state.stars;
-  els.statStars.textContent = state.stars;
+  if (els.statStars) els.statStars.textContent = state.stars;
   const unlockedCount = TROPHIES.filter((t) => state.stars >= t.req).length;
-  els.statTrophyUnlocked.textContent = `${unlockedCount}/${TROPHIES.length}`;
+  if (els.statTrophyUnlocked) els.statTrophyUnlocked.textContent = `${unlockedCount}/${TROPHIES.length}`;
 
   const target = Math.max(10, Math.ceil((state.stars + 1) / 10) * 10);
   const currentInTier = state.stars % 10;
   const pct = state.stars > 0 && currentInTier === 0 ? 100 : (currentInTier / 10) * 100;
-  els.homeProgressFill.style.width = `${pct}%`;
-  els.heroProgressLabel.textContent = `${state.stars} / ${target} ⭐`;
+  if (els.homeProgressFill) els.homeProgressFill.style.width = `${pct}%`;
+  if (els.heroProgressLabel) els.heroProgressLabel.textContent = `${state.stars} / ${target} ⭐`;
+
+  if (els.mjHeroLevelsDone) {
+    const prog = loadProgressData();
+    const lvDone = countCompletedLevels(prog);
+    els.mjHeroLevelsDone.textContent = `${lvDone} / ${LEVEL_KEYS.length} Level Selesai · 🏆 ${unlockedCount}/${TROPHIES.length}`;
+  }
 }
 updateStarUI();
 
@@ -205,7 +470,7 @@ function renderTrophies() {
       <div class="trophy-item ${unlocked ? "unlocked" : "locked"}">
         <div class="trophy-icon">${t.icon}</div>
         <div class="trophy-info">
-          <h4>${t.name}</h4>
+          <h4>${escapeHtml(t.name)}</h4>
           <p>Butuh ${t.req} bintang</p>
         </div>
         <span class="trophy-status">${unlocked ? "Terbuka" : `${state.stars}/${t.req}`}</span>
@@ -241,12 +506,23 @@ function launchConfetti(count = 28) {
   }
 }
 
-function addStar(amount = 1, message = "Hebat! +1 Bintang ⭐") {
+function addStar(amount = 1, message = "Hebat! +1 Bintang ⭐", opts = {}) {
   const prevStars = state.stars;
   state.stars += amount;
   localStorage.setItem("nusa_ayo_mengaji_stars", String(state.stars));
+
+  const levelKey = opts.levelKey || state.currentLevel || "";
+  if (levelKey && LEVEL_META[levelKey]) {
+    markLevelVisited(levelKey, opts.itemIndex !== undefined ? opts.itemIndex : state.itemIndex, state.mode);
+    markItemDone(levelKey, opts.doneId !== undefined ? opts.doneId : "", amount);
+  }
+
+  const detail = opts.detail || (levelKey && LEVEL_META[levelKey]
+    ? `${LEVEL_META[levelKey].short} (+${amount} ⭐)`
+    : message);
+
   if (window.syncNusaStar) {
-    window.syncNusaStar("mengaji", state.stars);
+    window.syncNusaStar("mengaji", state.stars, detail);
   }
   updateStarUI();
 
@@ -305,6 +581,232 @@ function playAudioUrl(url, fallbackText = "", fallbackLang = "ar-SA") {
   });
 }
 
+// --- Render Menu Level Premium (Resume Banner, Filter, 11 Tema Warna, Preview Arab) ---
+function renderResumeBanner(prog) {
+  if (!els.mjResumeBanner) return;
+  const key = prog.lastLevel;
+  if (!key || !LEVEL_META[key]) {
+    els.mjResumeBanner.classList.add("hidden");
+    els.mjResumeBanner.innerHTML = "";
+    return;
+  }
+  const meta = LEVEL_META[key];
+  const lp = getLevelProgress(prog, key);
+  const pct = lp.total > 0 ? Math.min(100, Math.round((lp.done / lp.total) * 100)) : 0;
+  const subText = lp.total > 0
+    ? `${meta.badge} · ${lp.done}/${lp.total} selesai (${pct}%)`
+    : `${meta.badge} · ⭐ ${lp.stars} bintang terkumpul`;
+
+  els.mjResumeBanner.classList.remove("hidden");
+  els.mjResumeBanner.innerHTML = `
+    <div class="mj-resume-card mj-theme-${meta.themeNum}" role="button" tabindex="0" aria-label="Lanjutkan ${escapeHtml(meta.short)}">
+      <div class="mj-resume-thumb${meta.isArabIcon ? " is-arab" : ""}">${escapeHtml(meta.icon)}</div>
+      <div class="mj-resume-info">
+        <span class="mj-resume-pill">📖 Lanjutkan Mengaji</span>
+        <div class="mj-resume-title">${escapeHtml(meta.short)}</div>
+        <div class="mj-resume-sub">${escapeHtml(subText)}</div>
+      </div>
+      <span class="mj-resume-btn">Lanjutkan →</span>
+    </div>
+  `;
+
+  const card = els.mjResumeBanner.querySelector(".mj-resume-card");
+  const go = () => {
+    sfx.pop();
+    openLevel(key, { resumeIndex: true });
+  };
+  card.addEventListener("click", go);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+  });
+}
+
+function ensureFilterBar() {
+  if (!els.mjFilterBar) return;
+  if (els.mjFilterBar.dataset.ready === "1") {
+    updateFilterChipsUI();
+    return;
+  }
+  els.mjFilterBar.dataset.ready = "1";
+  els.mjFilterBar.innerHTML = `
+    <div class="mj-filter-group" id="mjFilterChips"></div>
+    <div class="mj-search-wrap">
+      <span class="mj-search-ico" aria-hidden="true">🔍</span>
+      <input id="mjSearchInput" class="mj-search-input" type="search" placeholder="Cari materi..." autocomplete="off" />
+    </div>
+  `;
+  const input = document.getElementById("mjSearchInput");
+  if (input) {
+    input.addEventListener("input", (e) => {
+      state.menuQuery = (e.target.value || "").trim().toLowerCase();
+      renderMenuGridOnly();
+    });
+  }
+  updateFilterChipsUI();
+}
+
+function updateFilterChipsUI() {
+  const wrap = document.getElementById("mjFilterChips");
+  if (!wrap) return;
+  const counts = {
+    all: LEVEL_KEYS.length,
+    dasar: LEVEL_KEYS.filter((k) => LEVEL_META[k].cat === "dasar").length,
+    tajwid: LEVEL_KEYS.filter((k) => LEVEL_META[k].cat === "tajwid").length,
+    hafalan: LEVEL_KEYS.filter((k) => LEVEL_META[k].cat === "hafalan").length
+  };
+  const defs = [
+    { id: "all", label: "Semua", count: counts.all },
+    { id: "dasar", label: "Dasar", count: counts.dasar },
+    { id: "tajwid", label: "Sambung & Tajwid", count: counts.tajwid },
+    { id: "hafalan", label: "Doa & Surat", count: counts.hafalan }
+  ];
+  wrap.innerHTML = defs.map((d) => `
+    <button type="button" class="mj-filter-chip${state.menuFilter === d.id ? " is-active" : ""}" data-mj-cat="${d.id}">
+      ${d.label} <b>${d.count}</b>
+    </button>
+  `).join("");
+  wrap.querySelectorAll("[data-mj-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx.pop();
+      state.menuFilter = btn.dataset.mjCat;
+      updateFilterChipsUI();
+      renderMenuGridOnly();
+    });
+  });
+}
+
+function renderMenuGridOnly() {
+  if (!els.mjMenuGrid) return;
+  const prog = loadProgressData();
+  const filteredKeys = LEVEL_KEYS.filter((k) => {
+    const m = LEVEL_META[k];
+    if (state.menuFilter !== "all" && m.cat !== state.menuFilter) return false;
+    if (state.menuQuery) {
+      const hay = `${m.badge} ${m.short} ${m.sub} ${(m.tags || []).join(" ")}`.toLowerCase();
+      if (!hay.includes(state.menuQuery)) return false;
+    }
+    return true;
+  });
+
+  if (!filteredKeys.length) {
+    els.mjMenuGrid.innerHTML = `
+      <div class="mj-empty-state">
+        <div class="mj-empty-ico">🕌</div>
+        <div class="mj-empty-title">Materi tidak ditemukan</div>
+        <p class="mj-empty-sub">Coba ganti kata pencarian atau pilih tab "Semua".</p>
+        <button type="button" class="mj-reset-btn" id="mjResetFilter">Tampilkan Semua</button>
+      </div>
+    `;
+    document.getElementById("mjResetFilter")?.addEventListener("click", () => {
+      state.menuFilter = "all";
+      state.menuQuery = "";
+      const s = document.getElementById("mjSearchInput");
+      if (s) s.value = "";
+      updateFilterChipsUI();
+      renderMenuGridOnly();
+    });
+    return;
+  }
+
+  els.mjMenuGrid.innerHTML = filteredKeys.map((key) => {
+    const meta = LEVEL_META[key];
+    const lp = getLevelProgress(prog, key);
+    const hasTotal = lp.total > 0;
+    const isComplete = hasTotal && lp.done >= lp.total;
+    const pct = hasTotal ? Math.min(100, Math.round((lp.done / lp.total) * 100)) : Math.min(100, lp.stars * 10);
+    const countChip = hasTotal ? `${lp.total} ${meta.unit}` : "Belajar & Kuis";
+    const starPill = isComplete ? "🏆 Lulus!" : `⭐ ${lp.stars}`;
+    const progLeft = hasTotal ? `${lp.done} / ${lp.total} Selesai` : (lp.stars > 0 ? `${lp.stars} Bintang diraih` : "Belum dimulai");
+    const progRight = hasTotal ? `${pct}%` : (lp.stars > 0 ? "Aktif" : "Baru");
+    const ctaText = isComplete ? "Ulangi →" : (lp.done > 0 || lp.stars > 0 ? "Lanjut →" : "Mulai →");
+    const extraCount = hasTotal && lp.total > meta.previews.length ? lp.total - meta.previews.length : 0;
+
+    return `
+      <button type="button" class="mj-card mj-theme-${meta.themeNum}${isComplete ? " is-complete" : ""}" data-level="${key}">
+        <div class="mj-deco" aria-hidden="true"></div>
+        <div class="mj-top">
+          <div class="mj-top-left">
+            <span class="mj-badge">${escapeHtml(meta.badge)}</span>
+            <span class="mj-count-chip">${escapeHtml(countChip)}</span>
+          </div>
+          <span class="mj-star-pill">${starPill}</span>
+        </div>
+        <div class="mj-body">
+          <div class="mj-icon${meta.isArabIcon ? " is-arab" : ""}">${escapeHtml(meta.icon)}</div>
+          <div class="mj-text">
+            <h3 class="mj-title">${escapeHtml(meta.short)}</h3>
+            <p class="mj-sub">${escapeHtml(meta.sub)}</p>
+            <div class="mj-tags">
+              ${(meta.tags || []).map((tg) => `<span class="mj-tag">${escapeHtml(tg)}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="mj-preview-strip" aria-hidden="true">
+          ${(meta.previews || []).map((pv, i) => `
+            <span class="mj-mini-chip mc-${i}${meta.previewArab ? " is-arab" : ""}">${escapeHtml(pv)}</span>
+          `).join("")}
+          ${extraCount > 0 ? `<span class="mj-mini-more">+${extraCount}</span>` : ""}
+          ${prog.lastLevel === key ? `<span class="mj-last-tag">Terakhir</span>` : ""}
+        </div>
+        <div class="mj-footer">
+          <div class="mj-prog-wrap">
+            <div class="mj-prog-row">
+              <span class="mj-prog-text">${escapeHtml(progLeft)}</span>
+              <span class="mj-prog-pct">${escapeHtml(progRight)}</span>
+            </div>
+            <div class="mj-prog-track"><span style="width:${pct}%"></span></div>
+          </div>
+          <span class="mj-cta">${ctaText}</span>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  els.mjMenuGrid.querySelectorAll(".mj-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx.pop();
+      openLevel(btn.dataset.level);
+    });
+  });
+}
+
+function renderMenuCards() {
+  const prog = loadProgressData();
+  renderResumeBanner(prog);
+  ensureFilterBar();
+  renderMenuGridOnly();
+  updateStarUI();
+}
+
+function renderLevelPills(activeKey) {
+  if (!els.mjLevelPills) return;
+  els.mjLevelPills.innerHTML = LEVEL_KEYS.map((key) => {
+    const meta = LEVEL_META[key];
+    const activeCls = key === activeKey ? " is-active" : "";
+    return `
+      <button type="button" class="mj-lv-pill mj-pill-${meta.themeNum}${activeCls}" data-lv-jump="${key}">
+        <span class="${meta.isArabIcon ? "mj-pill-arab" : ""}">${escapeHtml(meta.icon)}</span>
+        <span>${escapeHtml(meta.badge)}</span>
+      </button>
+    `;
+  }).join("");
+
+  els.mjLevelPills.querySelectorAll("[data-lv-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.lvJump;
+      if (target && target !== state.currentLevel) {
+        sfx.pop();
+        openLevel(target);
+      }
+    });
+  });
+
+  const activePill = els.mjLevelPills.querySelector(".is-active");
+  if (activePill && typeof activePill.scrollIntoView === "function") {
+    activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
 // --- Navigasi Layar ---
 const ROUTE_KEY = "nusa_mengaji_route_v1";
 function saveRoute(screenName, levelKey = "") {
@@ -326,6 +828,9 @@ function showScreen(screenName, title = "NUSA Ayo Mengaji") {
   els.levelView.classList.toggle("hidden", screenName !== "level");
   els.btnBack.classList.toggle("hidden", screenName === "menu");
   els.headerTitle.textContent = title;
+  if (screenName === "menu") {
+    renderMenuCards();
+  }
   saveRoute(screenName, screenName === "level" ? state.currentLevel || "" : "");
   tryPlayBgm(false);
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -340,17 +845,17 @@ els.brandHome.addEventListener("click", () => {
     window.location.href = "../../index.html";
   }
 });
-els.btnStartLearn.addEventListener("click", () => {
+els.btnStartLearn?.addEventListener("click", () => {
   sfx.pop();
   showScreen("menu", "Pilih Level Mengaji");
 });
-els.btnStartBottom.addEventListener("click", () => {
+els.btnStartBottom?.addEventListener("click", () => {
   sfx.pop();
   showScreen("menu", "Pilih Level Mengaji");
 });
-els.btnScrollProfile.addEventListener("click", () => {
+els.btnScrollProfile?.addEventListener("click", () => {
   sfx.pop();
-  els.profileSection.scrollIntoView({ behavior: "smooth" });
+  els.profileSection?.scrollIntoView({ behavior: "smooth" });
 });
 els.btnBack.addEventListener("click", () => {
   sfx.pop();
@@ -360,13 +865,6 @@ els.btnBack.addEventListener("click", () => {
   } else {
     showScreen("home", "NUSA Ayo Mengaji");
   }
-});
-
-document.querySelectorAll(".menu-card").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    sfx.pop();
-    openLevel(btn.dataset.level);
-  });
 });
 
 els.tabLearn.addEventListener("click", () => {
@@ -391,13 +889,18 @@ async function loadLevelData(levelKey) {
   return data;
 }
 
-async function openLevel(levelKey) {
+async function openLevel(levelKey, opts = {}) {
   state.currentLevel = levelKey;
-  state.itemIndex = 0;
+  const prog = loadProgressData();
+  state.itemIndex = opts.resumeIndex && prog.lastLevel === levelKey ? prog.lastIndex : 0;
   showScreen("level", LEVEL_META[levelKey].title);
+  renderLevelPills(levelKey);
   try {
-    await loadLevelData(levelKey);
-    setMode("learn");
+    const data = await loadLevelData(levelKey);
+    const total = Array.isArray(data) ? data.length : 0;
+    if (total > 0 && state.itemIndex >= total) state.itemIndex = 0;
+    markLevelVisited(levelKey, state.itemIndex, "learn", total);
+    setMode(opts.resumeIndex && prog.lastLevel === levelKey ? prog.lastMode : "learn");
   } catch (err) {
     els.loadingBox.classList.add("hidden");
     els.levelContent.innerHTML = `<div class="stage-card"><p>Gagal membuka file data. Pastikan aplikasi dijalankan lewat server (GitHub Pages / Cloudflare Workers / Live Server).</p></div>`;
@@ -409,6 +912,9 @@ function setMode(mode) {
   state.mode = mode;
   els.tabLearn.classList.toggle("active", mode === "learn");
   els.tabQuiz.classList.toggle("active", mode === "quiz");
+  if (state.currentLevel) {
+    markLevelVisited(state.currentLevel, state.itemIndex, mode);
+  }
   if (mode === "learn") renderLearn();
   else renderQuiz();
 }
@@ -417,6 +923,7 @@ function setMode(mode) {
 function renderLearn() {
   const key = state.currentLevel;
   const data = state.cache[key];
+  if (!Array.isArray(data) || !data.length) return;
   if (key === "hijaiyah") return renderHijaiyah(data);
   if (key === "level9") return renderDoaStage(data);
   if (key === "level10") return renderSurahStage(data);
@@ -424,19 +931,22 @@ function renderLearn() {
 }
 
 function renderHijaiyah(data) {
+  const prog = loadProgressData();
+  const doneSet = new Set(getLevelProgress(prog, "hijaiyah").doneArr);
+
   const grid = data
     .map(
       (item, idx) => `
-      <button class="hijaiyah-card" data-idx="${idx}">
-        <div class="hijaiyah-char">${item.huruf}</div>
-        <div class="hijaiyah-name">${item.nama}</div>
+      <button class="hijaiyah-card${doneSet.has(String(idx)) ? " is-visited" : ""}" data-idx="${idx}">
+        <div class="hijaiyah-char">${escapeHtml(item.huruf)}</div>
+        <div class="hijaiyah-name">${escapeHtml(item.nama)}</div>
       </button>`
     )
     .join("");
 
   els.levelContent.innerHTML = `
     <div class="stage-card">
-      <p style="margin:0 0 14px;font-weight:700;color:var(--muted);">Ketuk huruf Hijaiyah untuk mendengar pelafalannya.</p>
+      <p style="margin:0 0 14px;font-weight:700;color:var(--muted);">Ketuk huruf Hijaiyah untuk mendengar pelafalannya (${doneSet.size}/${data.length} dikenali).</p>
       <div class="hijaiyah-grid">${grid}</div>
     </div>
   `;
@@ -445,9 +955,11 @@ function renderHijaiyah(data) {
   cards.forEach((card) => {
     card.addEventListener("click", () => {
       sfx.pop();
-      const item = data[Number(card.dataset.idx)];
+      const idx = Number(card.dataset.idx);
+      const item = data[idx];
       cards.forEach((c) => c.classList.remove("speaking-now"));
-      card.classList.add("speaking-now");
+      card.classList.add("speaking-now", "is-visited");
+      markItemDone("hijaiyah", idx, 0);
       playAudioUrl(item.audio || "", item.huruf, "ar-SA");
       setTimeout(() => card.classList.remove("speaking-now"), 500);
     });
@@ -455,8 +967,11 @@ function renderHijaiyah(data) {
 }
 
 function renderArabicCardStage(data) {
+  const key = state.currentLevel;
   const item = data[state.itemIndex];
   const pct = ((state.itemIndex + 1) / data.length) * 100;
+  const prog = loadProgressData();
+  const isDone = getLevelProgress(prog, key).doneArr.includes(String(state.itemIndex));
 
   els.levelContent.innerHTML = `
     <div class="stage-card">
@@ -465,9 +980,10 @@ function renderArabicCardStage(data) {
       </div>
 
       <div class="arab-stage-box">
-        <p class="arab-big">${item.arab}</p>
-        <div class="latin-text">${item.latin}</div>
-        ${item.catatan ? `<p class="meaning-text">${item.catatan}</p>` : ""}
+        ${isDone ? `<span class="item-done-pill">✓ Sudah Bisa</span>` : ""}
+        <p class="arab-big">${escapeHtml(item.arab)}</p>
+        <div class="latin-text">${escapeHtml(item.latin)}</div>
+        ${item.catatan ? `<p class="meaning-text">${escapeHtml(item.catatan)}</p>` : ""}
       </div>
 
       <div class="action-row">
@@ -488,12 +1004,18 @@ function renderArabicCardStage(data) {
     speakText(item.arab, "ar-SA", 0.78);
   });
   document.getElementById("btnGotStar").addEventListener("click", () => {
-    addStar(1, `Pintar! Bacaan "${item.latin}" ⭐`);
+    addStar(1, `Pintar! Bacaan "${item.latin}" ⭐`, {
+      levelKey: key,
+      doneId: state.itemIndex,
+      detail: `${LEVEL_META[key].short} — "${item.latin}"`
+    });
+    renderArabicCardStage(data);
   });
   document.getElementById("btnPrev").addEventListener("click", () => {
     sfx.pop();
     if (state.itemIndex > 0) {
       state.itemIndex--;
+      markLevelVisited(key, state.itemIndex, "learn", data.length);
       renderArabicCardStage(data);
     }
   });
@@ -501,6 +1023,7 @@ function renderArabicCardStage(data) {
     sfx.pop();
     if (state.itemIndex < data.length - 1) {
       state.itemIndex++;
+      markLevelVisited(key, state.itemIndex, "learn", data.length);
       renderArabicCardStage(data);
     }
   });
@@ -509,6 +1032,8 @@ function renderArabicCardStage(data) {
 function renderDoaStage(data) {
   const item = data[state.itemIndex];
   const pct = ((state.itemIndex + 1) / data.length) * 100;
+  const prog = loadProgressData();
+  const isDone = getLevelProgress(prog, "level9").doneArr.includes(String(state.itemIndex));
 
   els.levelContent.innerHTML = `
     <div class="stage-card">
@@ -516,12 +1041,13 @@ function renderDoaStage(data) {
         <div class="stage-progress-fill" style="width:${pct}%"></div>
       </div>
 
-      <h3 style="margin:4px 0 12px;color:#065f46;">🤲 ${item.judul}</h3>
+      <h3 style="margin:4px 0 12px;color:#065f46;">🤲 ${escapeHtml(item.judul)}</h3>
 
       <div class="arab-stage-box">
-        <p class="arab-medium">${item.arab}</p>
-        <div class="latin-text" style="font-size:1.05rem;">${item.latin}</div>
-        <p class="meaning-text" style="margin-top:8px;">Artinya: "${item.arti}"</p>
+        ${isDone ? `<span class="item-done-pill">✓ Sudah Hafal</span>` : ""}
+        <p class="arab-medium">${escapeHtml(item.arab)}</p>
+        <div class="latin-text" style="font-size:1.05rem;">${escapeHtml(item.latin)}</div>
+        <p class="meaning-text" style="margin-top:8px;">Artinya: "${escapeHtml(item.arti)}"</p>
       </div>
 
       <div class="action-row">
@@ -542,12 +1068,18 @@ function renderDoaStage(data) {
     playAudioUrl(item.audio || "", item.arab, "ar-SA");
   });
   document.getElementById("btnGotStar").addEventListener("click", () => {
-    addStar(1, `MasyaAllah! Hafal ${item.judul} ⭐`);
+    addStar(1, `MasyaAllah! Hafal ${item.judul} ⭐`, {
+      levelKey: "level9",
+      doneId: state.itemIndex,
+      detail: `Doa Harian — ${item.judul}`
+    });
+    renderDoaStage(data);
   });
   document.getElementById("btnPrev").addEventListener("click", () => {
     sfx.pop();
     if (state.itemIndex > 0) {
       state.itemIndex--;
+      markLevelVisited("level9", state.itemIndex, "learn", data.length);
       renderDoaStage(data);
     }
   });
@@ -555,6 +1087,7 @@ function renderDoaStage(data) {
     sfx.pop();
     if (state.itemIndex < data.length - 1) {
       state.itemIndex++;
+      markLevelVisited("level9", state.itemIndex, "learn", data.length);
       renderDoaStage(data);
     }
   });
@@ -571,10 +1104,14 @@ async function fetchSurahFromEquran(nomor) {
 
 async function renderSurahStage(data) {
   const current = data[state.itemIndex];
+  const prog = loadProgressData();
+  const doneSet = new Set(getLevelProgress(prog, "level10").doneArr);
+  const isDone = doneSet.has(String(state.itemIndex));
+
   const pills = data
     .map(
       (s, i) =>
-        `<button class="surah-pill ${i === state.itemIndex ? "active" : ""}" data-idx="${i}">${s.nama}</button>`
+        `<button class="surah-pill ${i === state.itemIndex ? "active" : ""}${doneSet.has(String(i)) ? " is-done" : ""}" data-idx="${i}">${doneSet.has(String(i)) ? "✓ " : ""}${escapeHtml(s.nama)}</button>`
     )
     .join("");
 
@@ -592,6 +1129,7 @@ async function renderSurahStage(data) {
     pill.addEventListener("click", () => {
       sfx.pop();
       state.itemIndex = Number(pill.dataset.idx);
+      markLevelVisited("level10", state.itemIndex, "learn", data.length);
       renderSurahStage(data);
     });
   });
@@ -606,21 +1144,22 @@ async function renderSurahStage(data) {
         <div class="ayah-card">
           <div class="ayah-head">
             <span class="ayah-num">Ayat ${a.nomorAyat}</span>
-            <button class="ayah-play-btn" data-audio="${a.audio?.["05"] || a.audio?.["01"] || ""}" data-arab="${a.teksArab}">🔊 Putar</button>
+            <button class="ayah-play-btn" data-audio="${escapeHtml(a.audio?.["05"] || a.audio?.["01"] || "")}" data-arab="${escapeHtml(a.teksArab)}">🔊 Putar</button>
           </div>
-          <p class="ayah-arab">${a.teksArab}</p>
-          <p class="ayah-latin">${a.teksLatin}</p>
-          <p class="ayah-id">${a.teksIndonesia}</p>
+          <p class="ayah-arab">${escapeHtml(a.teksArab)}</p>
+          <p class="ayah-latin">${escapeHtml(a.teksLatin)}</p>
+          <p class="ayah-id">${escapeHtml(a.teksIndonesia)}</p>
         </div>`
       )
       .join("");
 
     bodyEl.innerHTML = `
-      <h3 style="margin:6px 0 4px;color:#065f46;">${surah.namaLatin} (${surah.nama})</h3>
-      <p style="margin:0 0 12px;font-weight:700;color:var(--muted);">${surah.arti} · ${surah.jumlahAyat} ayat</p>
+      <h3 style="margin:6px 0 4px;color:#065f46;">${escapeHtml(surah.namaLatin)} (${escapeHtml(surah.nama)}) ${isDone ? `<span class="item-done-pill" style="margin-left:6px;vertical-align:middle;">✓ Hafal</span>` : ""}</h3>
+      <p style="margin:0 0 12px;font-weight:700;color:var(--muted);">${escapeHtml(surah.arti)} · ${surah.jumlahAyat} ayat</p>
       <div class="action-row" style="margin-bottom:14px;">
         <button id="btnPlayFullSurah" class="btn btn-primary">▶️ Putar Full Murotal</button>
         <button id="btnStopSurah" class="btn btn-secondary">⏹️ Berhenti</button>
+        <button id="btnSurahStar" class="btn btn-accent">⭐ Sudah Hafal!</button>
       </div>
       <div class="ayah-list">${ayahsHtml}</div>
     `;
@@ -632,6 +1171,14 @@ async function renderSurahStage(data) {
     document.getElementById("btnStopSurah").addEventListener("click", () => {
       stopAllAudio();
     });
+    document.getElementById("btnSurahStar").addEventListener("click", () => {
+      addStar(1, `MasyaAllah! Surat ${surah.namaLatin} ⭐`, {
+        levelKey: "level10",
+        doneId: state.itemIndex,
+        detail: `Surat Pendek — ${surah.namaLatin}`
+      });
+      renderSurahStage(data);
+    });
     bodyEl.querySelectorAll(".ayah-play-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         playAudioUrl(btn.dataset.audio, btn.dataset.arab, "ar-SA");
@@ -640,7 +1187,7 @@ async function renderSurahStage(data) {
   } catch (err) {
     bodyEl.innerHTML = `
       <div class="arab-stage-box">
-        <h3 style="margin:0 0 6px;">${current.nama}</h3>
+        <h3 style="margin:0 0 6px;">${escapeHtml(current.nama)}</h3>
         <p class="meaning-text">Koneksi internet diperlukan untuk memuat ayat &amp; audio murotal dari <code>equran.id</code>.</p>
       </div>
     `;
@@ -649,9 +1196,10 @@ async function renderSurahStage(data) {
 
 // --- Kuis Mini ---
 function getQuizPool(key) {
-  const data = state.cache[key];
+  const data = state.cache[key] || [];
   if (key === "hijaiyah") {
-    return data.map((d) => ({
+    return data.map((d, idx) => ({
+      idx,
       prompt: `Mana huruf ${d.nama}?`,
       answer: d.huruf,
       display: d.nama,
@@ -659,7 +1207,8 @@ function getQuizPool(key) {
     }));
   }
   if (key === "level9") {
-    return data.map((d) => ({
+    return data.map((d, idx) => ({
+      idx,
       prompt: `Doa apakah ini: "${d.arti}"?`,
       answer: d.judul,
       display: d.judul,
@@ -667,14 +1216,16 @@ function getQuizPool(key) {
     }));
   }
   if (key === "level10") {
-    return data.map((d) => ({
+    return data.map((d, idx) => ({
+      idx,
       prompt: `Manakah yang termasuk surat ${d.nama}?`,
       answer: d.nama,
       display: d.arti,
       isArab: false
     }));
   }
-  return data.map((d) => ({
+  return data.map((d, idx) => ({
+    idx,
     prompt: `Mana bacaan "${d.latin}"?`,
     answer: d.arab,
     display: d.latin,
@@ -685,6 +1236,10 @@ function getQuizPool(key) {
 function renderQuiz() {
   const key = state.currentLevel;
   const pool = getQuizPool(key);
+  if (!pool.length) {
+    els.levelContent.innerHTML = `<div class="stage-card"><p>Materi kuis belum tersedia.</p></div>`;
+    return;
+  }
   const correct = pool[Math.floor(Math.random() * pool.length)];
   const options = [correct.answer];
 
@@ -698,13 +1253,13 @@ function renderQuiz() {
   els.levelContent.innerHTML = `
     <div class="stage-card">
       <div class="arab-stage-box" style="padding:18px;">
-        <h3 class="quiz-prompt" style="margin:0;">${correct.prompt}</h3>
+        <h3 class="quiz-prompt" style="margin:0;">${escapeHtml(correct.prompt)}</h3>
       </div>
       <div class="quiz-options">
         ${options
           .map(
             (opt) =>
-              `<button class="quiz-opt ${correct.isArab ? "is-arab" : ""}" data-opt="${opt}">${opt}</button>`
+              `<button class="quiz-opt ${correct.isArab ? "is-arab" : ""}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
           )
           .join("")}
       </div>
@@ -719,7 +1274,8 @@ function renderQuiz() {
     });
   }
 
-  els.levelContent.querySelectorAll(".quiz-opt").forEach((btn) => {
+  const optButtons = Array.from(els.levelContent.querySelectorAll(".quiz-opt"));
+  optButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       if (state.quizLocked) return;
       if (window.hentikanSuaraNusa) window.hentikanSuaraNusa();
@@ -727,14 +1283,17 @@ function renderQuiz() {
       const chosen = btn.dataset.opt;
       if (chosen === correct.answer) {
         btn.classList.add("correct");
-        addStar(1, "MasyaAllah, Benar! +1 Bintang ⭐");
+        addStar(1, "MasyaAllah, Benar! +1 Bintang ⭐", {
+          levelKey: key,
+          doneId: correct.idx,
+          detail: `Kuis ${LEVEL_META[key].short} — Benar!`
+        });
         if (correct.isArab) speakText(correct.answer, "ar-SA", 0.8);
       } else {
         sfx.wrong();
         btn.classList.add("wrong");
-        els.levelContent
-          .querySelector(`.quiz-opt[data-opt="${CSS.escape(correct.answer)}"]`)
-          ?.classList.add("correct");
+        const rightBtn = optButtons.find((b) => b.dataset.opt === correct.answer);
+        if (rightBtn) rightBtn.classList.add("correct");
       }
       document.getElementById("btnNextQ").classList.remove("hidden");
     });
