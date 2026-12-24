@@ -252,6 +252,7 @@
 
     const nameEl = document.getElementById("childNameDisplay");
     if (nameEl) nameEl.textContent = sess ? sess.nama : "Teman Kecil";
+    if (typeof fitStudentName === "function") requestAnimationFrame(fitStudentName);
 
     const setTxt = (id, val) => {
       const el = document.getElementById(id);
@@ -1169,4 +1170,39 @@
         .catch(() => {});
     }
   });
+
+  function fitStudentName() {
+    const titleEl = document.getElementById("heroTitleUser");
+    const chipEl = document.getElementById("btnEditName");
+    const nameEl = document.getElementById("childNameDisplay");
+    if (!titleEl || !chipEl || !nameEl || titleEl.classList.contains("hidden")) return;
+
+    const wrapEl = chipEl.closest(".hero-nowrap");
+    chipEl.style.fontSize = "";
+    chipEl.classList.remove("is-wrapped");
+    if (wrapEl) wrapEl.classList.remove("is-wrapped");
+
+    const len = (nameEl.textContent || "").trim().length;
+    let scale = 1;
+    if (len > 22) scale = 0.72;
+    else if (len > 16) scale = 0.80;
+    else if (len > 11) scale = 0.88;
+
+    chipEl.style.fontSize = scale.toFixed(2) + "em";
+
+    const maxW = titleEl.clientWidth;
+    if (maxW > 0) {
+      const targetMax = Math.max(140, maxW - 24);
+      while (chipEl.scrollWidth > targetMax && scale > 0.48) {
+        scale = Math.max(0.48, scale - 0.04);
+        chipEl.style.fontSize = scale.toFixed(2) + "em";
+      }
+      if (chipEl.scrollWidth > targetMax) {
+        chipEl.classList.add("is-wrapped");
+        if (wrapEl) wrapEl.classList.add("is-wrapped");
+      }
+    }
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(fitStudentName));
+
 })();
