@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=26" />
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=22" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('menggambar', '../../index.html');</script>
@@ -171,8 +171,11 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
           </div>
+          <div class="mg-hero-meta-row">
+            <span id="mgHeroLevelsDone" class="mg-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
+          </div>
         </div>
-      
+
         <div class="hero-scene-wrap" aria-hidden="true">
           <svg viewBox="0 0 110 84" fill="none">
             <path d="M18 62 Q55 18 92 62" stroke="#fde047" stroke-width="6" stroke-linecap="round" fill="none"/>
@@ -188,165 +191,14 @@
         </div>
       </section>
 
-      <div class="menu-grid">
-        <button class="menu-card az-card" type="button" data-level="dasar">
-          <div class="menu-top">
-            <span class="badge">Dasar</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">〰️</div>
-            <div>
-              <h3>Garis &amp; Bentuk</h3>
-              <p>Lurus, tegak, lengkung &amp; zig-zag</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l1-card" type="button" data-level="level1">
-          <div class="menu-top">
-            <span class="badge">Level 1</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">☀️</div>
-            <div>
-              <h3>Alam &amp; Langit</h3>
-              <p>Matahari, awan, bulan &amp; bintang</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l2-card" type="button" data-level="level2">
-          <div class="menu-top">
-            <span class="badge">Level 2</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🍊</div>
-            <div>
-              <h3>Buah &amp; Camilan</h3>
-              <p>Jeruk, es krim &amp; donat</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l3-card" type="button" data-level="level3">
-          <div class="menu-top">
-            <span class="badge">Level 3</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🌸</div>
-            <div>
-              <h3>Tumbuhan</h3>
-              <p>Bunga, pohon &amp; jamur</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l4-card" type="button" data-level="level4">
-          <div class="menu-top">
-            <span class="badge">Level 4</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🏠</div>
-            <div>
-              <h3>Benda Rumah</h3>
-              <p>Rumah, balon &amp; payung</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l5-card" type="button" data-level="level5">
-          <div class="menu-top">
-            <span class="badge">Level 5</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🚗</div>
-            <div>
-              <h3>Kendaraan</h3>
-              <p>Mobil, perahu &amp; roket</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l6-card" type="button" data-level="level6">
-          <div class="menu-top">
-            <span class="badge">Level 6</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🐟</div>
-            <div>
-              <h3>Hewan Air</h3>
-              <p>Ikan &amp; ubur-ubur</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l7-card" type="button" data-level="level7">
-          <div class="menu-top">
-            <span class="badge">Level 7</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🐱</div>
-            <div>
-              <h3>Hewan Darat</h3>
-              <p>Kucing &amp; kelinci</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l8-card" type="button" data-level="level8">
-          <div class="menu-top">
-            <span class="badge">Level 8</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🦋</div>
-            <div>
-              <h3>Hewan Udara</h3>
-              <p>Kupu-kupu &amp; kepik</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l9-card" type="button" data-level="level9">
-          <div class="menu-top">
-            <span class="badge">Level 9</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🤖</div>
-            <div>
-              <h3>Karakter</h3>
-              <p>Wajah senyum &amp; robot</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l10-card" type="button" data-level="level10">
-          <div class="menu-top">
-            <span class="badge">Level 10</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🎨</div>
-            <div>
-              <h3>Kreasi Bebas</h3>
-              <p>Tantangan &amp; kanvas bebas</p>
-            </div>
-          </div>
-        </button>
-      </div>
+      <div id="mgResumeBanner" class="hidden"></div>
+      <div id="mgFilterBar" class="mg-filter-bar"></div>
+      <div id="mgMenuGrid" class="menu-grid mg-menu-grid"></div>
     </main>
 
     <!-- 3. HALAMAN MENGGAMBAR -->
     <main id="levelView" class="view hidden">
+      <nav id="mgLevelPills" class="mg-level-pills" aria-label="Pilih Level Cepat"></nav>
       <section class="stage-card">
         <div class="stage-progress-track">
           <div id="stageProgressFill" class="stage-progress-fill" style="width: 0%;"></div>
@@ -369,6 +221,7 @@
         <div class="prompt-banner">
           <span>Ayo gambar:</span>
           <strong id="targetLabel">Garis Lurus</strong>
+          <span id="itemDonePill" class="item-done-pill hidden">✓ Selesai</span>
         </div>
 
         <div class="step-banner">
@@ -438,6 +291,6 @@
   <!-- Layer Konfeti -->
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
