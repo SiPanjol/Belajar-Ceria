@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/style.css?v=26" />
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="../../shared/style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=22" />
   <script src="../../config.js?v=20"></script>
   <script src="../../shared/progress_sync.js?v=20"></script>
   <script>window.checkNusaAccess('membaca', '../../index.html');</script>
@@ -31,7 +31,7 @@
     <!-- Header -->
     <header class="topbar">
       <div class="topbar-left">
-        <button id="btnBack" class="icon-btn hidden" aria-label="Kembali">⬅️</button>
+        <button id="btnBack" class="icon-btn hidden" type="button" aria-label="Kembali">⬅️</button>
         <div class="brand" id="brandHome" title="Kembali ke Beranda">
           <img src="../../assets/logo_nusa.png" alt="Logo NUSA" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <span class="brand-logo hidden" aria-hidden="true">📖</span>
@@ -39,9 +39,9 @@
         </div>
       </div>
       <div class="topbar-right">
-        <button id="btnMusic" class="icon-btn sfx-btn" aria-label="Musik Beranda" title="Musik Beranda">🎵</button>
-        <button id="btnSfx" class="icon-btn sfx-btn" aria-label="Efek Suara" title="Efek Suara">🔊</button>
-        <button id="btnTrophy" class="star-pill" title="Lihat Piala & Bintang">
+        <button id="btnMusic" class="icon-btn sfx-btn" type="button" aria-label="Musik Beranda" title="Musik Beranda">🎵</button>
+        <button id="btnSfx" class="icon-btn sfx-btn" type="button" aria-label="Efek Suara" title="Efek Suara">🔊</button>
+        <button id="btnTrophy" class="star-pill" type="button" title="Lihat Piala &amp; Bintang">
           <span class="star-spin">⭐</span>
           <span id="starCount">0</span>
         </button>
@@ -61,8 +61,8 @@
           <h2>Belajar Membaca Jadi Cepat, Seru &amp; Menyenangkan</h2>
           <p>Dirancang bertahap dari <strong>Papan A–Z sampai Level 10</strong> dengan pendekatan Suku Kata &amp; Fonik agar anak cepat lancar membaca.</p>
           <div class="hero-actions">
-            <button id="btnStartLearn" class="btn btn-cta">🚀 Mulai Belajar</button>
-            <button id="btnScrollProfile" class="btn btn-ghost">ℹ️ Lihat Profil</button>
+            <button id="btnStartLearn" class="btn btn-cta" type="button">🚀 Mulai Belajar</button>
+            <button id="btnScrollProfile" class="btn btn-ghost" type="button">ℹ️ Lihat Profil</button>
           </div>
         </div>
       </section>
@@ -145,7 +145,7 @@
           </div>
         </div>
         <div class="bottom-cta">
-          <button id="btnStartBottom" class="btn btn-primary">📖 Pilih Level Sekarang</button>
+          <button id="btnStartBottom" class="btn btn-primary" type="button">📖 Pilih Level Sekarang</button>
         </div>
       </section>
 
@@ -170,8 +170,11 @@
             </div>
             <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
           </div>
+          <div class="mb-hero-meta-row">
+            <span id="mbHeroLevelsDone" class="mb-hero-levels-pill">0 / 11 Level Selesai · 🏆 0/5</span>
+          </div>
         </div>
-      
+
         <div class="hero-scene-wrap" aria-hidden="true">
           <svg viewBox="0 0 110 84" fill="none">
             <g class="svg-float-2">
@@ -192,168 +195,17 @@
         </div>
       </section>
 
-      <div class="menu-grid">
-        <button class="menu-card az-card" data-level="az">
-          <div class="menu-top">
-            <span class="badge">Pengenalan</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🔤</div>
-            <div>
-              <h3>Papan A–Z</h3>
-              <p>Huruf besar, kecil &amp; bunyi awal</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l1-card" data-level="level1">
-          <div class="menu-top">
-            <span class="badge">Level 1</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🍎</div>
-            <div>
-              <h3>Huruf Vokal</h3>
-              <p>Bunyi dasar A, I, U, E, O</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l2-card" data-level="level2">
-          <div class="menu-top">
-            <span class="badge">Level 2</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🧩</div>
-            <div>
-              <h3>Suku Kata (KV)</h3>
-              <p>BA BI BU BE BO, MA MI MU...</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l3-card" data-level="level3">
-          <div class="menu-top">
-            <span class="badge">Level 3</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">⚽</div>
-            <div>
-              <h3>2 Suku Kata Mudah</h3>
-              <p>MAMA, BOLA, BUKU, SAPI</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l4-card" data-level="level4">
-          <div class="menu-top">
-            <span class="badge">Level 4</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">👕</div>
-            <div>
-              <h3>2 Suku Kata Variasi</h3>
-              <p>IBU, INI, BAJU, TOPI, ROTI</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l5-card" data-level="level5">
-          <div class="menu-top">
-            <span class="badge">Level 5</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🚲</div>
-            <div>
-              <h3>3 Suku Kata</h3>
-              <p>SEPEDA, SEPATU, KELAPA</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l6-card" data-level="level6">
-          <div class="menu-top">
-            <span class="badge">Level 6</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🎒</div>
-            <div>
-              <h3>Huruf Mati (KVK)</h3>
-              <p>BAN, TAS, JAM, BIS, POT</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l7-card" data-level="level7">
-          <div class="menu-top">
-            <span class="badge">Level 7</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🐱</div>
-            <div>
-              <h3>Gabungan NG/NY/SY/KH</h3>
-              <p>BUNGA, KUCING, PENYU</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l8-card" data-level="level8">
-          <div class="menu-top">
-            <span class="badge">Level 8</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🏝️</div>
-            <div>
-              <h3>Diftong AI / AU / OI</h3>
-              <p>PULAU, SUNGAI, CABAI</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l9-card" data-level="level9">
-          <div class="menu-top">
-            <span class="badge">Level 9</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">🗣️</div>
-            <div>
-              <h3>Kalimat Pendek</h3>
-              <p>Baca 2–3 kata bergambar</p>
-            </div>
-          </div>
-        </button>
-
-        <button class="menu-card l10-card" data-level="level10">
-          <div class="menu-top">
-            <span class="badge">Level 10</span>
-            <span class="menu-arrow">➜</span>
-          </div>
-          <div class="menu-body">
-            <div class="menu-icon-wrap">📘</div>
-            <div>
-              <h3>Cerita Mini</h3>
-              <p>2–3 kalimat &amp; tanya jawab</p>
-            </div>
-          </div>
-        </button>
-      </div>
+      <div id="mbResumeBanner" class="hidden"></div>
+      <div id="mbFilterBar" class="mb-filter-bar"></div>
+      <div id="mbMenuGrid" class="menu-grid mb-menu-grid"></div>
     </main>
 
     <!-- 3. HALAMAN BELAJAR & KUIS -->
     <main id="levelView" class="view hidden">
+      <nav id="mbLevelPills" class="mb-level-pills" aria-label="Pilih Level Cepat"></nav>
       <div class="mode-tabs">
-        <button id="tabLearn" class="tab-btn active">📖 Belajar</button>
-        <button id="tabQuiz" class="tab-btn">🎯 Kuis Mini</button>
+        <button id="tabLearn" class="tab-btn active" type="button">📖 Belajar</button>
+        <button id="tabQuiz" class="tab-btn" type="button">🎯 Kuis Mini</button>
       </div>
 
       <div id="loadingBox" class="loading-box hidden">
@@ -369,7 +221,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="trophyTitle">🏆 Koleksi Piala</h2>
-        <button id="btnCloseTrophy" class="icon-btn close-btn" aria-label="Tutup">✖</button>
+        <button id="btnCloseTrophy" class="icon-btn close-btn" type="button" aria-label="Tutup">✖</button>
       </div>
       <p class="modal-sub">Kumpulkan bintang untuk membuka semua piala keren!</p>
       <div id="trophyGrid" class="trophy-grid"></div>
@@ -380,6 +232,6 @@
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
   <script src="../../shared/nusa_tts.js?v=2"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
