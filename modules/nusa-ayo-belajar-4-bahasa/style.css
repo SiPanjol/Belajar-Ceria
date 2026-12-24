@@ -474,3 +474,61 @@ html, body, .kid-world {
     height: 52px;
   }
 }
+
+
+/* ================= STABILISASI RESPONSIF TABLET & HP (v26) ================= */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+}
+
+.nusa-topbar {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.nusa-topbar-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.nusa-modules-grid,
+.level-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.nusa-mod-card,
+.level-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 820px) {
+  .nusa-topbar {
+    padding: 10px 14px;
+  }
+  .tb-pill {
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+  .nusa-mod-banner {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .nusa-modules-grid,
+  .level-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .nusa-mod-banner .hero-scene-wrap {
+    display: none;
+  }
+}
