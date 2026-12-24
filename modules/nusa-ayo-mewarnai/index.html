@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NUSA Ayo Mewarnai — Dunia Belajar PAUD</title>
-  <meta name="description" content="Aplikasi web belajar mewarnai 4 level (34 gambar) dengan kuas cat air gradasi untuk anak PAUD & TK dari NUSA Belajar di TK Ceria.">
+  <meta name="description" content="Aplikasi web belajar mewarnai 8 level (64 gambar) dengan kuas cat air gradasi untuk anak PAUD & TK dari NUSA Belajar di TK Ceria.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NUSA Ayo Mewarnai — TK Ceria">
-  <meta property="og:description" content="4 level bertahap dengan 34 gambar lucu ramah anak PAUD & TK — kuas cat air gradasi & garis tidak mudah terhapus!">
+  <meta property="og:description" content="8 level bertahap dengan 64 gambar lucu ramah anak PAUD & TK — kuas cat air gradasi & garis tidak mudah terhapus!">
   <meta property="og:image" content="https://belajarbahasa.tkceria.biz.id/og_nusa_tk_ceria.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../../assets/icon_nusa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=26">
+  <link rel="stylesheet" href="./style.css?v=34">
   <script>
     (function () {
       try {
@@ -66,12 +66,12 @@
       </div>
     </header>
 
-    <!-- 1. BERANDA: 4 KARTU LEVEL (GAYA AYOBELAJAR.TKCERIA.BIZ.ID) -->
+    <!-- 1. BERANDA: 8 KARTU LEVEL -->
     <main id="homeView" class="main-scroll">
       <section class="nusa-hero-card" style="display:none;">
         <div class="hero-left">
           <div class="hero-status-pill">
-            <span class="hero-dot"></span> 4 Level Terpadu • 34 Gambar Mewarnai
+            <span class="hero-dot"></span> 8 Level Terpadu • 64 Gambar Mewarnai
           </div>
           <h1 class="hero-greeting">
             Halo, <span class="hero-name-pill">Adik</span> 👋!
@@ -92,7 +92,7 @@
             <div class="stat-chip">
               <span class="stat-ico">🏆</span>
               <div>
-                <div class="stat-val" id="heroLevelsDone">0 / 4</div>
+                <div class="stat-val" id="heroLevelsDone">0 / 8</div>
                 <div class="stat-lbl">Level Selesai</div>
               </div>
             </div>
@@ -101,7 +101,7 @@
           <div class="hero-target-box">
             <div class="target-top">
               <span>Target Bintang Berikutnya</span>
-              <span id="heroTargetText">0 / 102</span>
+              <span id="heroTargetText">0 / 192</span>
             </div>
             <div class="target-track">
               <div class="target-fill" id="heroTargetFill" style="width:0%;"></div>
@@ -129,7 +129,7 @@
         </div>
       </section>
 
-            <!-- HEADER ANIMASI MEWARNAI -->
+      <!-- HEADER ANIMASI MEWARNAI -->
       <section class="nusa-mod-banner mod-hero-pink">
         <div class="hero-logo-wrap">
           <img src="../../assets/maskot_nusa.gif" alt="NUSA" class="hero-logo-img" onerror="this.src='../../assets/icon_nusa.png';">
@@ -167,7 +167,7 @@
             <div class="sb-sub" id="lbSub">Usia 3–4 th • Area besar &amp; sedikit</div>
             <div class="sb-prog">
               <div class="sb-track"><div class="sb-fill" id="lbFill" style="width:0%;"></div></div>
-              <span class="sb-count" id="lbCount">0 / 6 ⭐</span>
+              <span class="sb-count" id="lbCount">0 / 12 ⭐</span>
             </div>
           </div>
         </div>
@@ -179,7 +179,7 @@
       <section class="template-grid" id="templateGrid"></section>
     </main>
 
-    <!-- 3. STUDIO MEWARNAI (TANPA EMBER, TANPA PILIHAN UKURAN, KUAS GRADASI, GARIS PERMANEN) -->
+    <!-- 3. STUDIO MEWARNAI -->
     <main id="studioView" class="main-scroll studio-screen" style="display:none;">
       <button class="back-link" onclick="kembaliKeLevel()">← Kembali ke Pilihan Gambar</button>
 
@@ -197,7 +197,6 @@
       </section>
 
       <div class="studio-workspace studio-workspace-bottom">
-        <!-- KANVAS PENUH DI ATAS + LAPISAN GARIS PERMANEN -->
         <div class="canvas-col">
           <div class="canvas-card" id="canvasFrame">
             <canvas id="paintCanvas" class="paint-canvas"></canvas>
@@ -205,7 +204,6 @@
             <div id="loadingOverlay" class="loading-overlay" style="display:none;">Memuat gambar...</div>
           </div>
 
-          <!-- TOOLBAR BAWAH HORIZONTAL -->
           <aside class="tool-rail tool-rail-bottom">
             <button type="button" class="rail-btn active" id="toolBrush" onclick="pilihAlat('brush')">
               <span class="rail-ico">💧</span>
@@ -242,10 +240,9 @@
             </button>
           </aside>
 
-          <!-- PALET WARNA & SLIDER UKURAN KUAS COMPACT -->
           <div class="palette-card">
             <div class="palette-head">
-              <div class="palette-title">Pilihan Warna (24)</div>
+              <div class="palette-title">Pilihan Warna (36)</div>
               <div class="brush-slider-wrap" title="Geser untuk memperbesar/memperkecil kuas">
                 <span class="bs-dot bs-dot-min" aria-hidden="true"></span>
                 <input type="range" id="brushSizeSlider" class="brush-slider" min="10" max="72" value="38" step="1" aria-label="Ukuran kuas">
@@ -275,7 +272,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./templates.js?v=11"></script>
-  <script src="./app.js?v=15"></script>
+  <script src="./templates.js?v=34"></script>
+  <script src="./app.js?v=34"></script>
 </body>
 </html>
