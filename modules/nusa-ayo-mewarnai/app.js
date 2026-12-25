@@ -703,7 +703,7 @@ let strokeBaseImage = null;
 
 function mulaiTarikanKuas(ctx) {
   strokeCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-  strokeBaseImage = IS_MOBILE_LITE ? null : ctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+  strokeBaseImage = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
   strokeDistAcc = 0;
   buatProfilBuluKuas(brushRadius);
 }
@@ -1008,48 +1008,7 @@ function paintLine(ctx, x0, y0, x1, y1) {
     const pressure = 0.88 + 0.14 * Math.sin(strokeDistAcc * 0.045);
     gambarCapKuas(px, py, angle, rad, pressure);
   }
-  if (IS_MOBILE_LITE) {
-    // Mode ringan HP: perpaduan cat air tanpa multiply berulang (cegah warna jadi hitam pekat)
-    const { r, g, b } = hexToRgb(selectedColor);
-    const lum = r * 0.299 + g * 0.587 + b * 0.114;
-    const isLightColor = lum > 215;
-    const washR = Math.max(12, rad * 1.15);
-
-    ctx.save();
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(12, rad * 1.55);
-
-    // 1. Sapuan dasar transparan agar warna lama tetap tembus dan terlihat berpadu
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = `rgba(${r},${g},${b},${isLightColor ? 0.34 : 0.22})`;
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.lineTo(x1, y1);
-    ctx.stroke();
-
-    // 2. Sentuhan darken/lighten tipis (lebih aman daripada multiply yang menumpuk jadi hitam)
-    ctx.globalCompositeOperation = isLightColor ? 'lighten' : 'darken';
-    ctx.strokeStyle = `rgba(${r},${g},${b},${isLightColor ? 0.18 : 0.16})`;
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.lineTo(x1, y1);
-    ctx.stroke();
-
-    // 3. Wash lembut di ujung kuas
-    ctx.globalCompositeOperation = 'source-over';
-    const grad = ctx.createRadialGradient(x1, y1, washR * 0.15, x1, y1, washR);
-    grad.addColorStop(0, `rgba(${r},${g},${b},${isLightColor ? 0.20 : 0.12})`);
-    grad.addColorStop(0.75, `rgba(${r},${g},${b},${isLightColor ? 0.08 : 0.05})`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(x1, y1, washR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  } else {
-    terapkanCampuranTarikan(ctx, selectedColor);
-  }
+  terapkanCampuranTarikan(ctx, selectedColor);
 }
 
 function getCanvasPos(canvas, e) {
